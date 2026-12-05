@@ -1,0 +1,3523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>مطعم كش ملك — أصل الأكل العربي | المنيو والطلبات</title>
+  <meta name="description" content="منيو وطلبات مطعم كش ملك — أصل الأكل العربي (شركة سفنكس للمشروعات الغذائية). اختر فرع مول الرويء أو نادي الصفوة واطلب الآن.">
+  <meta name="theme-color" content="#0F0F0F">
+
+  <!-- PWA Manifest & Android / Apple iOS Tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="كش ملك">
+  <link rel="apple-touch-icon" sizes="180x180" href="storefront.jpg">
+  <link rel="icon" type="image/jpeg" href="storefront.jpg">
+
+  <style>
+    :root {
+      --primary: #9E1B1E;
+      --primary-hover: #7E1417;
+      --primary-soft: rgba(158, 27, 30, 0.2);
+      --gold: #D4AF37;
+      --gold-hover: #E0BD4A;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(212, 175, 55, 0.25);
+      --bg: #0F0F0F;
+      --card: #1A1A1A;
+      --card-elevated: #222222;
+      --border: rgba(212, 175, 55, 0.25);
+      --text: #FFFFFF;
+      --text-muted: #BDBDBD;
+      --green: #16A34A;
+      --red: #EF4444;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      max-width: 100vw;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form controls */
+    input, select, textarea {
+      font-size: 16px !important;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== INSTALL PWA BANNER ==================== */
+    .install-banner {
+      max-width: 1160px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+    }
+
+    .install-banner-inner {
+      background: linear-gradient(135deg, #1E1A10, #1A1A1A);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.16);
+    }
+
+    .install-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .install-banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .install-banner-text {
+      font-size: 12px;
+      color: #F3F3F3;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .install-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .install-action-btn {
+      background: var(--gold);
+      color: #0F0F0F;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .install-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #2A2A2A;
+      color: #FFFFFF;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== STICKY DUAL-BRANCH SWITCHER ==================== */
+    .branch-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(15, 15, 15, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .branch-topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .branch-switcher-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .branch-switcher-label strong {
+      color: var(--gold);
+    }
+
+    .branch-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .branch-btn {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      color: var(--text-muted);
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.2s;
+    }
+
+    .branch-btn.active {
+      background: linear-gradient(135deg, var(--primary), #6D1114);
+      border-color: var(--gold);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(158, 27, 30, 0.45);
+    }
+
+    .branch-btn-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .branch-btn-meta {
+      font-size: 11px;
+      opacity: 0.88;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==================== LUXURY HERO HEADER ==================== */
+    .hero {
+      position: relative;
+      max-width: 1160px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-banner-wrap {
+      position: relative;
+      height: 170px;
+      width: 100%;
+      overflow: hidden;
+      background: #141414;
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.62);
+    }
+
+    .hero-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #1A1A1A 4%, rgba(15, 15, 15, 0.55) 58%, rgba(158, 27, 30, 0.35) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      padding: 0 16px 16px;
+      margin-top: -46px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-brand-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .hero-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--gold);
+      background: #0F0F0F;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+      flex-shrink: 0;
+    }
+
+    .hero-titles h1 {
+      margin: 0 0 2px;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-titles p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hall-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .announcement-bar {
+      background: linear-gradient(90deg, rgba(158, 27, 30, 0.3), rgba(212, 175, 55, 0.14));
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #F5F5F5;
+    }
+
+    /* ==================== TOP QUICK ACTION ROW ==================== */
+    .quick-topbar-actions {
+      max-width: 1160px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .my-orders-btn {
+      height: 48px;
+      background: var(--gold);
+      color: #0F0F0F;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 0 16px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+      transition: transform 0.12s, background-color 0.2s;
+    }
+
+    .my-orders-btn:active {
+      transform: scale(0.98);
+    }
+
+    .quick-sq-btn {
+      width: 56px;
+      height: 48px;
+      padding: 0 4px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .quick-sq-btn:hover {
+      border-color: var(--gold);
+      background: #232323;
+    }
+
+    /* ==================== SEARCH & QUICK AI CHIPS ==================== */
+    .menu-controls {
+      max-width: 1160px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .ai-banner-btn {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), #B68F20);
+      color: #0F0F0F;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+      white-space: nowrap;
+    }
+
+    .quick-chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .quick-chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ai-quick-chip {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(158, 27, 30, 0.6);
+      color: #FFD5D6;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .ai-quick-chip:active {
+      transform: scale(0.96);
+    }
+
+    /* ==================== STICKY CATEGORIES BAR ==================== */
+    .categories-sticky {
+      position: sticky;
+      top: 98px;
+      z-index: 45;
+      background: rgba(15, 15, 15, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gold-border);
+      margin-top: 8px;
+    }
+
+    .categories-bar {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .cat-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0F0F0F;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    /* ==================== BEST SELLERS HORIZONTAL STRIP ==================== */
+    .featured-strip-section {
+      max-width: 1160px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .featured-strip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .featured-strip-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .featured-strip-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .featured-strip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .featured-h-card {
+      flex-shrink: 0;
+      width: 280px;
+      background: linear-gradient(145deg, #211D13, var(--card));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 15px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+    }
+
+    .featured-top-badge {
+      align-self: flex-start;
+      background: var(--gold);
+      color: #0F0F0F;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .featured-h-body {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .featured-circle-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #0F0F0F;
+      flex-shrink: 0;
+    }
+
+    .featured-h-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .featured-h-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .featured-h-cat {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .featured-h-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--gold-border);
+    }
+
+    .featured-h-price {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .featured-h-add {
+      background: var(--gold);
+      color: #0F0F0F;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      transition: background-color 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    .featured-h-add.added-state {
+      background: var(--green) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* ==================== SHIMMER SKELETON LOADING ==================== */
+    .skeleton-card {
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skeleton-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.09), transparent);
+      animation: goldShimmer 1.3s infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .skel-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .skel-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #252525;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      flex-shrink: 0;
+    }
+
+    .skel-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skel-line {
+      height: 12px;
+      border-radius: 6px;
+      background: #262626;
+    }
+
+    .skel-line.short { width: 55%; }
+    .skel-line.med { width: 80%; }
+    .skel-btn {
+      height: 40px;
+      border-radius: 10px;
+      background: #262626;
+    }
+
+    /* ==================== MENU GRID & MAIN CARDS ==================== */
+    .menu-main {
+      max-width: 1160px;
+      margin: 14px auto 0;
+      padding: 0 14px 120px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .section-heading span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.2s;
+    }
+
+    .product-card.featured-card {
+      border-color: rgba(212, 175, 55, 0.5);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.06), var(--card) 55%);
+    }
+
+    .product-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .product-img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0F0F0F;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .product-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-featured {
+      background: var(--gold);
+      color: #0F0F0F;
+    }
+
+    .tag-serves {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+    }
+
+    .product-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .product-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .size-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .size-pill {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #121212;
+      border: 1px solid var(--gold-border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .size-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .size-pill .size-price {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .product-price-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--gold-border);
+      margin-top: auto;
+    }
+
+    .active-price-val {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .active-price-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .wide-add-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #0F0F0F;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 900;
+      transition: background-color 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    .wide-add-btn:active {
+      transform: scale(0.98);
+    }
+
+    .wide-add-btn.added-state {
+      background: var(--green) !important;
+      color: #FFFFFF !important;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #121212;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 4px 6px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--gold);
+      color: #0F0F0F;
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn.minus {
+      background: #2C2C2C;
+      color: #FFFFFF;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* ==================== FOOTER CONTACT & BRANCHES ==================== */
+    .site-footer {
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .phones-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .phone-call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #121212;
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .branches-footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .branch-footer-box {
+      background: #121212;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .branch-footer-box h4 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .branch-footer-box p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .copyright-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--gold-border);
+      padding-top: 10px;
+    }
+
+    .admin-lock-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #121212;
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== FLOATING AI FAB & BOTTOM CART BAR ==================== */
+    .ai-fab {
+      position: fixed;
+      left: 14px;
+      bottom: 84px;
+      z-index: 65;
+      background: linear-gradient(135deg, var(--gold), #B68F20);
+      color: #0F0F0F;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.45);
+      border: 2px solid #0F0F0F;
+    }
+
+    .ai-fab.no-cart {
+      bottom: 18px;
+    }
+
+    .cart-floating-bar {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 70;
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--gold), #B89425);
+      border: 1px solid #FFF0B3;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+
+    .cart-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-count-badge {
+      background: #0F0F0F;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cart-bar-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0F0F0F;
+    }
+
+    .cart-bar-total {
+      font-size: 17px;
+      font-weight: 900;
+      color: #0F0F0F;
+    }
+
+    /* ==================== MODALS (CART & AI ASSISTANT) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      background: #141414;
+      border-bottom: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title-wrap img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-subtitle {
+      margin: 0;
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #2A2A2A;
+      color: #FFFFFF;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cart-item-row {
+      background: #121212;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      margin: 0 0 2px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .cart-item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cart-item-meta strong {
+      color: var(--gold);
+    }
+
+    .cart-item-unavail {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .order-type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .order-type-btn {
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      background: #121212;
+      border: 1px solid var(--gold-border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .order-type-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .summary-box {
+      background: #121212;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--gold-border);
+      padding-top: 8px;
+      margin-top: 2px;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .checkout-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #0F0F0F;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .thermal-print-btn {
+      width: 100%;
+      background: #242424;
+      color: #FFFFFF;
+      border: 1px solid var(--gold-border);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ==================== AI ASSISTANT CHAT UI ==================== */
+    .ai-chips-inside {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ai-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-msg {
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 94%;
+    }
+
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: #141414;
+      border: 1px solid var(--gold-border);
+      border-right: 3px solid var(--gold);
+      color: #FFFFFF;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .ai-reco-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ai-reco-item {
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ai-reco-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-reco-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .ai-reco-sub {
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .ai-reco-add {
+      background: var(--gold);
+      color: #0F0F0F;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .ai-math-summary {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ai-add-all-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: var(--gold);
+      color: #0F0F0F;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .ai-input-bar {
+      padding: 10px 12px;
+      background: #141414;
+      border-top: 1px solid var(--gold-border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ai-send-btn {
+      flex-shrink: 0;
+      background: var(--gold);
+      color: #0F0F0F;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      width: calc(100% - 28px);
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #222222;
+      color: #FFFFFF;
+      border: 1px solid var(--gold-border);
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--card);
+      border: 1px dashed var(--gold-border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .branches-footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .order-type-grid {
+        grid-template-columns: 1fr;
+      }
+      .categories-sticky {
+        top: 96px;
+      }
+      .quick-topbar-actions {
+        grid-template-columns: 1fr auto auto auto;
+        gap: 6px;
+      }
+      .quick-sq-btn {
+        width: 52px;
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ==================== STICKY DUAL-BRANCH SWITCHER ==================== -->
+  <header class="branch-topbar">
+    <div class="branch-topbar-inner">
+      <div class="branch-switcher-label">
+        <span>اختر فرعك للطلب وتحديد التوافر:</span>
+        <strong id="activeBranchDeliveryLabel">التوصيل: 25 ج.م</strong>
+      </div>
+      <div class="branch-buttons">
+        <button id="btnBranch1" type="button" class="branch-btn active" data-branch="b1">
+          <span class="branch-btn-title">★ <span id="b1TitleText">فرع مول الرويء (الفرع الأول)</span></span>
+          <span class="branch-btn-meta" id="b1AddrText">العاشر من رمضان - مول الرويء - أمام البوابة الرئيسية لمركز شباب العاشر</span>
+        </button>
+        <button id="btnBranch2" type="button" class="branch-btn" data-branch="b2">
+          <span class="branch-btn-title"><span id="b2TitleText">فرع نادي الصفوة (الفرع الثاني)</span></span>
+          <span class="branch-btn-meta" id="b2AddrText">نادي الصفوة بوابة رقم 1 - مدينة العاشر من رمضان</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SMART INSTALL PWA BANNER ==================== -->
+  <div id="installBanner" class="install-banner hidden">
+    <div class="install-banner-inner">
+      <div class="install-banner-left">
+        <img
+          src="storefront.jpg"
+          alt="تثبيت كش ملك"
+          class="install-banner-icon"
+          onerror="this.onerror=null;this.src='storefront.jpg';"
+        >
+        <div id="installBannerText" class="install-banner-text"></div>
+      </div>
+      <div class="install-banner-actions">
+        <button id="installActionBtn" type="button" class="install-action-btn hidden">تثبيت التطبيق على هاتفك</button>
+        <button id="installCloseBtn" type="button" class="install-close-btn" aria-label="إغلاق">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LUXURY HERO HEADER ==================== -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-banner-wrap">
+        <img
+          id="heroBannerImg"
+          src="storefront.jpg"
+          alt="واجهة مطعم كش ملك"
+          class="hero-banner-img"
+          onerror="this.onerror=null;this.src='storefront.jpg';"
+        >
+        <div class="hero-banner-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-brand-row">
+          <img
+            src="storefront.jpg"
+            alt="شعار مطعم كش ملك"
+            class="hero-avatar"
+            onerror="this.onerror=null;this.src='storefront.jpg';"
+          >
+          <div class="hero-titles">
+            <h1 id="restaurantNameEl">مطعم كش ملك</h1>
+            <p id="taglineEl">أصل الأكل العربي — شركة سفنكس للمشروعات الغذائية</p>
+          </div>
+        </div>
+
+        <div class="hero-badges">
+          <span class="hall-badge" id="hallNoteEl">✨ الصالة بدون رسوم خدمة + كيدز إيريا مجاناً</span>
+        </div>
+
+        <div class="announcement-bar" id="announcementEl">
+          أهلاً بكم في مطعم كش ملك — اختر فرعك (مول الرويء أو نادي الصفوة) واطلب الآن
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TOP QUICK ACTION ROW ==================== -->
+  <section class="quick-topbar-actions" aria-label="اختصارات سريعة">
+    <button id="topOrdersBtn" type="button" class="my-orders-btn">
+      <span>🛒</span>
+      <span id="topOrdersLabel">طلباتي (0)</span>
+    </button>
+    <button id="quickWaBtn" type="button" class="quick-sq-btn" title="تواصل واتساب مع الفرع">
+      <span>💬</span>
+      <span>واتساب</span>
+    </button>
+    <a id="quickCallBtn" href="tel:01200044129" class="quick-sq-btn" title="اتصال مباشر بالمطعم">
+      <span>📞</span>
+      <span>اتصال</span>
+    </a>
+    <button id="quickShareBtn" type="button" class="quick-sq-btn" title="مشاركة المنيو">
+      <span>🔗</span>
+      <span>مشاركة</span>
+    </button>
+  </section>
+
+  <!-- ==================== SEARCH & QUICK AI CHIPS ==================== -->
+  <section class="menu-controls">
+    <div class="search-row">
+      <input
+        id="searchInput"
+        type="search"
+        class="input"
+        placeholder="ابحث عن مشويات، صواني، بيتزا، طواجن..."
+      >
+      <button id="openAiTopBtn" type="button" class="ai-banner-btn">
+        👨‍🍳 شيف كش ملك
+      </button>
+    </div>
+
+    <div class="quick-chips-scroll" id="topQuickChips">
+      <button type="button" class="ai-quick-chip" data-prompt="رشحلي صواني">🍖 رشحلي صواني</button>
+      <button type="button" class="ai-quick-chip" data-prompt="أحلى مشويات">🔥 أحلى مشويات</button>
+      <button type="button" class="ai-quick-chip" data-prompt="وجبات توفير">💰 وجبات توفير</button>
+      <button type="button" class="ai-quick-chip" data-prompt="عزومة عائلية">👨‍👩‍👧‍👦 عزومة عائلية</button>
+      <button type="button" class="ai-quick-chip" data-prompt="بيتزا وطواجن">🍕 بيتزا وطواجن</button>
+    </div>
+  </section>
+
+  <!-- ==================== MOST ORDERED / FEATURED STRIP ==================== -->
+  <section id="featuredStripSection" class="featured-strip-section hidden">
+    <div class="featured-strip-header">
+      <h2>★ الأكثر طلباً</h2>
+    </div>
+    <div id="featuredStripScroll" class="featured-strip-scroll"></div>
+  </section>
+
+  <!-- ==================== STICKY CATEGORIES BAR ==================== -->
+  <nav class="categories-sticky" aria-label="أقسام المنيو">
+    <div id="categoriesBar" class="categories-bar"></div>
+  </nav>
+
+  <!-- ==================== MENU CONTENT & FOOTER ==================== -->
+  <main class="menu-main">
+    <div id="menuContainer"></div>
+
+    <footer class="site-footer">
+      <h3 class="footer-title">تواصل معنا مباشرة — فروع مطعم كش ملك</h3>
+      <div id="phonesGrid" class="phones-grid"></div>
+      <div class="branches-footer-grid">
+        <div class="branch-footer-box">
+          <h4 id="footerB1Name">فرع مول الرويء (الفرع الأول)</h4>
+          <p id="footerB1Addr">العاشر من رمضان - مول الرويء - أمام البوابة الرئيسية لمركز شباب العاشر</p>
+        </div>
+        <div class="branch-footer-box">
+          <h4 id="footerB2Name">فرع نادي الصفوة (الفرع الثاني)</h4>
+          <p id="footerB2Addr">نادي الصفوة بوابة رقم 1 - مدينة العاشر من رمضان</p>
+        </div>
+      </div>
+      <div class="copyright-line">
+        <span>مطعم كش ملك — أصل الأكل العربي | شركة سفنكس للمشروعات الغذائية</span>
+        <a href="./admin.html" class="admin-lock-link" title="لوحة الإدارة" aria-label="دخول الإدارة">🔒</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== FLOATING AI ASSISTANT BUTTON ==================== -->
+  <button id="aiFabBtn" type="button" class="ai-fab no-cart">
+    👨‍🍳 اسأل الشيف
+  </button>
+
+  <!-- ==================== FLOATING BOTTOM CART BAR ==================== -->
+  <div id="cartFloatingBar" class="cart-floating-bar hidden" role="button" tabindex="0">
+    <div class="cart-bar-left">
+      <span class="cart-count-badge" id="cartBarCount">0</span>
+      <span class="cart-bar-title">عرض السلة وإتمام الطلب</span>
+    </div>
+    <span class="cart-bar-total" id="cartBarTotal">0 ج.م</span>
+  </div>
+
+  <!-- ==================== AI ASSISTANT MODAL ==================== -->
+  <div id="aiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <img src="storefront.jpg" alt="شيف كش ملك" onerror="this.onerror=null;this.src='storefront.jpg';">
+          <div>
+            <h3 id="aiModalTitle" class="modal-title">شيف كش ملك الذكي</h3>
+            <p class="modal-subtitle" id="aiBranchStatus">مساعدك الرياضي — حسابات دقيقة بالمليم</p>
+          </div>
+        </div>
+        <button id="closeAiModalBtn" type="button" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+
+      <div id="aiModalBody" class="modal-body">
+        <div class="ai-chips-inside">
+          <button type="button" class="ai-quick-chip" data-prompt="رشحلي صواني">رشحلي صواني</button>
+          <button type="button" class="ai-quick-chip" data-prompt="أحلى مشويات">أحلى مشويات</button>
+          <button type="button" class="ai-quick-chip" data-prompt="وجبات توفير">وجبات توفير</button>
+          <button type="button" class="ai-quick-chip" data-prompt="عزومة عائلية">عزومة عائلية</button>
+          <button type="button" class="ai-quick-chip" data-prompt="بيتزا وطواجن">بيتزا وطواجن</button>
+          <button type="button" class="ai-quick-chip" data-prompt="معايا 500 جنيه">معايا 500 جنيه</button>
+          <button type="button" class="ai-quick-chip" data-prompt="إحنا 4 أفراد">إحنا 4 أفراد</button>
+        </div>
+
+        <div id="aiMessages" class="ai-messages"></div>
+      </div>
+
+      <form id="aiForm" class="ai-input-bar">
+        <input
+          id="aiInput"
+          type="text"
+          class="input"
+          placeholder="اكتب ميزانيتك، عدد الأفراد، أو طلبك مباشرة..."
+          autocomplete="off"
+        >
+        <button type="submit" class="ai-send-btn">اسأل</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CART & CHECKOUT MODAL ==================== -->
+  <div id="cartModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <img src="storefront.jpg" alt="سلة كش ملك" onerror="this.onerror=null;this.src='storefront.jpg';">
+          <div>
+            <h3 id="cartModalTitle" class="modal-title">سلة الطلبات</h3>
+            <p class="modal-subtitle" id="cartBranchSubtitle">الطلب موجه إلى: فرع مول الرويء</p>
+          </div>
+        </div>
+        <button id="closeCartModalBtn" type="button" class="modal-close" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="cartItemsList" class="cart-items-list"></div>
+
+        <div>
+          <label class="field-label" style="display:block; margin-bottom:6px;">نوع الطلب</label>
+          <div class="order-type-grid">
+            <button type="button" class="order-type-btn active" data-otype="delivery">توصيل للمنزل</button>
+            <button type="button" class="order-type-btn" data-otype="takeaway">استلام من الفرع</button>
+            <button type="button" class="order-type-btn" data-otype="dinein">صالة (بدون خدمة)</button>
+          </div>
+        </div>
+
+        <form id="checkoutForm">
+          <div class="field-group">
+            <label for="custName" class="field-label">الاسم الكامل *</label>
+            <input id="custName" type="text" class="input" placeholder="مثال: أحمد محمد" required>
+          </div>
+
+          <div class="field-group">
+            <label for="custPhone" class="field-label">رقم الموبايل *</label>
+            <input id="custPhone" type="tel" inputmode="tel" class="input" placeholder="01xxxxxxxxx" required>
+          </div>
+
+          <div id="custAddressWrap" class="field-group">
+            <label for="custAddress" class="field-label">العنوان بالتفصيل (مطلوب للتوصيل) *</label>
+            <input id="custAddress" type="text" class="input" placeholder="الحي، المجاورة، رقم العمارة والشقة">
+          </div>
+
+          <div class="field-group">
+            <label for="custNotes" class="field-label">ملاحظات إضافية (اختياري)</label>
+            <textarea id="custNotes" class="textarea" placeholder="مثال: بدون شطة، زيادة طحينة..."></textarea>
+          </div>
+
+          <div class="summary-box" style="margin-bottom: 12px;">
+            <div class="summary-row">
+              <span>المجموع الفرعي:</span>
+              <span id="summarySubtotal">0 ج.م</span>
+            </div>
+            <div class="summary-row">
+              <span>رسوم التوصيل:</span>
+              <span id="summaryDelivery">25 ج.م</span>
+            </div>
+            <div class="summary-row total">
+              <span>الإجمالي النهائي المطلوب:</span>
+              <span id="summaryGrandTotal">25 ج.م</span>
+            </div>
+          </div>
+
+          <div class="checkout-actions-col">
+            <button type="submit" class="whatsapp-btn">
+              إرسال الطلب عبر واتساب الفرع
+            </button>
+            <button id="thermalPrintBtn" type="button" class="thermal-print-btn">
+              🖨️ طباعة فاتورة حرارية (80mm / 58mm)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden iframe for zero-delay thermal printing -->
+  <iframe id="thermalPrintFrame" title="طباعة الفاتورة الحرارية" style="position:fixed;width:0;height:0;border:0;visibility:hidden;"></iframe>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== GLOBAL CRASH-PROOF ERROR GUARDS ====================
+      window.onerror = function () {
+        return true;
+      };
+      window.onunhandledrejection = function (event) {
+        if (event && typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+      };
+
+      var API_URL = 'https://script.google.com/macros/s/AKfycbwFBomxb9cUoyblH5ixiCjK37Ik-y23eU2DBQvpdHRVYqcAvBTiwpNwBnWp2iTHTyWT/exec';
+
+      var STORAGE_KEYS = {
+        BRANCH: 'km_client_branch',
+        CART: 'km_client_cart',
+        CACHE: 'km_client_cache',
+        CUSTOMER: 'km_client_customer'
+      };
+
+      var CATEGORY_ORDER = [
+        'وجبات عائلية',
+        'الصواني',
+        'المشويات',
+        'وجبات فردية',
+        'ركن الكبسة',
+        'الطواجن والحواوشي',
+        'البيتزا',
+        'الباستا',
+        'المطبخ',
+        'السندوتشات والبرجر',
+        'البروست',
+        'المقبلات',
+        'السلطات والشوربة'
+      ];
+
+      var FALLBACK_SETTINGS = {
+        restaurant_name: 'مطعم كش ملك',
+        tagline: 'أصل الأكل العربي — شركة سفنكس للمشروعات الغذائية',
+        branch1_name: 'فرع مول الرويء (الفرع الأول)',
+        branch1_address: 'العاشر من رمضان - مول الرويء - أمام البوابة الرئيسية لمركز شباب العاشر',
+        branch1_whatsapp: '201200044129',
+        branch2_name: 'فرع نادي الصفوة (الفرع الثاني)',
+        branch2_address: 'نادي الصفوة بوابة رقم 1 - مدينة العاشر من رمضان',
+        branch2_whatsapp: '201094886661',
+        phones: '01200044129 - 01094886661 - 01279533505',
+        delivery_fee_b1: '25',
+        delivery_fee_b2: '25',
+        hall_note: 'الصالة بدون رسوم خدمة + كيدز إيريا مجاناً',
+        banner_image: 'storefront.jpg',
+        announcement: 'أهلاً بكم في مطعم كش ملك — اختر فرعك (مول الرويء أو نادي الصفوة) واطلب الآن'
+      };
+
+      var FALLBACK_MENU = [
+        { id: 'km_001', category: 'وجبات عائلية', name: 'العرض الذهبي', description: 'فرخة مشوية عالفحم - بسمتي - 4 صوابع كفتة - خبز - طحينة', prices: [{ label: 'وجبة', price: 460 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 4 },
+        { id: 'km_004', category: 'وجبات عائلية', name: 'وجبة ميكسات', description: 'نص كيلو كفتة مشوية - ربع كيلو كباب فليتو - ربع كيلو شيش - بسمتي - خبز - طحينة', prices: [{ label: 'وجبة', price: 640 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 5 },
+        { id: 'km_009', category: 'وجبات عائلية', name: 'الوجبة الذكية', description: 'نص كيلو كباب وكفتة - فرخة مشوية ع الفحم - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 750 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 5 },
+        { id: 'km_013', category: 'الباستا', name: 'مكرونة بالبشاميل', description: '', prices: [{ label: 'صغير', price: 85 }, { label: 'وسط', price: 140 }, { label: 'كبير', price: 200 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_015', category: 'الباستا', name: 'مكرونة نجرسكو', description: 'مكرونة شريط مع البشاميل - فراخ - مشروم - ميكسيكان', prices: [{ label: 'صغير', price: 130 }, { label: 'وسط', price: 180 }, { label: 'كبير', price: 240 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_023', category: 'المطبخ', name: 'ارز بسمتي', description: '', prices: [{ label: 'صغير', price: 40 }, { label: 'وسط', price: 65 }, { label: 'كبير', price: 130 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_026', category: 'المطبخ', name: 'فتة باللحم البلدي', description: '200 جرام من اللحم البلدي', prices: [{ label: 'طبق', price: 320 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_033', category: 'وجبات فردية', name: 'وجبة الفراخ', description: 'ربع فرخة ع الفحم - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 120 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_035', category: 'وجبات فردية', name: 'ميكس جريل', description: 'ربع فرخة ع الفحم - 2 صوابع كفتة - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 140 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_048', category: 'وجبات فردية', name: 'ميكس كينج', description: 'نص فرخة - 3 صوابع كفتة - 3 شيش - 2 قطع كباب - بسمتي - 2 ورق عنب - 1 كبيبة - 1 سمبوسك - سلطة - خبز', prices: [{ label: 'وجبة', price: 405 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 2 },
+        { id: 'km_051', category: 'وجبات فردية', name: 'وجبة خان الخليلي', description: 'ريشة ضاني + 2 طرب ضاني + 2 كفتة + 4 سجق بلدي + ارز بالمكسرات + 2 خبز + سلطة خضراء + طحينة + وسكي حلال', prices: [{ label: 'وجبة', price: 405 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 2 },
+        { id: 'km_052', category: 'البروست', name: 'وجبة سمارت بوكس', description: '2 قطعة دجاج - باكيت بطاطس - أرز - كايزر - كلوسلو', prices: [{ label: 'وجبة', price: 140 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_062', category: 'السلطات والشوربة', name: 'طحينة', description: '', prices: [{ label: 'طبق', price: 20 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_076', category: 'المقبلات', name: 'ورق عنب نصف كيلو', description: '', prices: [{ label: 'نصف كيلو', price: 100 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_080', category: 'المشويات', name: 'كباب ضاني', description: '', prices: [{ label: 'ربع كيلو', price: 320 }, { label: 'نص كيلو', price: 600 }, { label: 'كيلو', price: 1200 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_082', category: 'المشويات', name: 'ريش ضاني', description: '', prices: [{ label: 'ربع كيلو', price: 300 }, { label: 'نص كيلو', price: 600 }, { label: 'كيلو', price: 1200 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_084', category: 'المشويات', name: 'كفتة كاندوز', description: '', prices: [{ label: 'ربع كيلو', price: 170 }, { label: 'نص كيلو', price: 335 }, { label: 'كيلو', price: 670 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_095', category: 'ركن الكبسة', name: 'كبسة اللحمة البلدي', description: '300 جرام لحمة بلدي 100% - ارز كبسة بالمكسرات - شوربة - دقوس - سلطة خضراء - 2 عيش', prices: [{ label: 'وجبة', price: 365 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_098', category: 'البيتزا', name: 'بيتزا ميكس فراخ', description: 'فاهيتا - كرسبي - زنجر - شيش', prices: [{ label: 'صغير', price: 155 }, { label: 'وسط', price: 235 }, { label: 'كبير', price: 370 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_113', category: 'الصواني', name: 'صينية العنتيل', description: 'ربع فرخة مشوية - ربع كيلو كفتة - 3 قطع محشي - 3 قطع ممبار - 300 جرام بسمتي - طحينة - عيش', prices: [{ label: 'صينية', price: 350 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 2 },
+        { id: 'km_118', category: 'الصواني', name: 'صينية 7 راكب', description: '2 ربع فراخ مشوية ع الفحم + 7 صوابع كفتة + 7 قطع كرسبي + 7 قطع سمبوسة + 7 صوابع كرنب + 7 صوابع ورق عنب + 7 عيش + 2 وسكي حلال + 7 طحينة + ارز بسمتي', prices: [{ label: 'صينية', price: 1070 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 7 },
+        { id: 'km_120', category: 'الصواني', name: 'صينية ام العروسة', description: 'بطة 3 كيلو الا ربع قبل التسوية - 4 فرد حمام - نص كيلو كفتة - نص كيلو ممبار - نص كيلو محشي - بسمتي - طاجن ملوخية - طحينة - عيش', prices: [{ label: 'صينية', price: 1990 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 10 },
+        { id: 'km_125', category: 'السندوتشات والبرجر', name: 'سندوتش كفتة مشوية', description: 'كفتة مشوية عالفحم - طحينة - خضرة', prices: [{ label: 'وسط', price: 70 }, { label: 'كبير', price: 90 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_140', category: 'الطواجن والحواوشي', name: 'طاجن سبيشيال كش ملك', description: 'نص كيلو لحم عجالي مع اختيار نوع الخضار مع ارز بالشعرية ولتر بيبسي وباذنجان مخلل وعيش وفارغ الطاجن هدية من كش ملك', prices: [{ label: 'طاجن', price: 540 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 3 },
+        { id: 'km_141', category: 'الطواجن والحواوشي', name: 'حواوشي كش ملك', description: '', prices: [{ label: 'رغيف', price: 160 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 }
+      ];
+
+      // ==================== SAFE PARSERS & SANITIZERS ====================
+      function safeJsonParse(raw, fallback) {
+        if (raw === null || raw === undefined) return fallback;
+        if (typeof raw === 'object') return raw;
+        try {
+          var parsed = JSON.parse(String(raw));
+          return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeInt(val, defaultVal) {
+        var n = Math.round(Number(val));
+        return (isFinite(n) && n >= 0) ? n : defaultVal;
+      }
+
+      function safeBool(val, defaultVal) {
+        if (typeof val === 'boolean') return val;
+        if (val === undefined || val === null || val === '') return defaultVal;
+        var s = String(val).trim().toUpperCase();
+        if (s === 'TRUE' || s === '1' || s === 'YES') return true;
+        if (s === 'FALSE' || s === '0' || s === 'NO') return false;
+        return defaultVal;
+      }
+
+      function sanitizePrices(rawPrices) {
+        var list = Array.isArray(rawPrices) ? rawPrices : safeJsonParse(rawPrices, []);
+        if (!Array.isArray(list)) list = [];
+        var clean = [];
+        for (var i = 0; i < list.length; i++) {
+          var item = list[i];
+          if (!item || typeof item !== 'object') continue;
+          var priceNum = safeInt(item.price, -1);
+          if (priceNum >= 0) {
+            clean.push({
+              label: String(item.label || 'وجبة').trim() || 'وجبة',
+              price: priceNum
+            });
+          }
+        }
+        return clean.length > 0 ? clean : [{ label: 'وجبة', price: 0 }];
+      }
+
+      function sanitizeProduct(raw, idx) {
+        if (!raw || typeof raw !== 'object') return null;
+        var name = String(raw.name || '').trim();
+        if (!name) return null;
+        return {
+          id: String(raw.id || ('km_auto_' + idx)).trim(),
+          category: String(raw.category || 'أصناف أخرى').trim() || 'أصناف أخرى',
+          name: name,
+          description: String(raw.description || '').trim(),
+          prices: sanitizePrices(raw.prices),
+          image: String(raw.image || 'storefront.jpg').trim() || 'storefront.jpg',
+          available_b1: safeBool(raw.available_b1, true),
+          available_b2: safeBool(raw.available_b2, true),
+          featured: safeBool(raw.featured, false),
+          serves: Math.max(1, safeInt(raw.serves, 1))
+        };
+      }
+
+      function sanitizeProductsList(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        var result = [];
+        for (var i = 0; i < rawList.length; i++) {
+          var clean = sanitizeProduct(rawList[i], i);
+          if (clean) result.push(clean);
+        }
+        return result;
+      }
+
+      var state = {
+        branch: 'b1',
+        settings: Object.assign({}, FALLBACK_SETTINGS),
+        products: sanitizeProductsList(FALLBACK_MENU),
+        hasCache: false,
+        isInitialLoading: false,
+        selectedCategory: 'ALL',
+        search: '',
+        selectedSizes: {},
+        cart: [],
+        orderType: 'delivery',
+        speechUnlocked: false,
+        aiGreeted: false,
+        deferredInstallPrompt: null
+      };
+
+      // ==================== DOM ELEMENTS ====================
+      var els = {
+        toastContainer: document.getElementById('toastContainer'),
+        installBanner: document.getElementById('installBanner'),
+        installBannerText: document.getElementById('installBannerText'),
+        installActionBtn: document.getElementById('installActionBtn'),
+        installCloseBtn: document.getElementById('installCloseBtn'),
+        btnBranch1: document.getElementById('btnBranch1'),
+        btnBranch2: document.getElementById('btnBranch2'),
+        b1TitleText: document.getElementById('b1TitleText'),
+        b1AddrText: document.getElementById('b1AddrText'),
+        b2TitleText: document.getElementById('b2TitleText'),
+        b2AddrText: document.getElementById('b2AddrText'),
+        activeBranchDeliveryLabel: document.getElementById('activeBranchDeliveryLabel'),
+        heroBannerImg: document.getElementById('heroBannerImg'),
+        restaurantNameEl: document.getElementById('restaurantNameEl'),
+        taglineEl: document.getElementById('taglineEl'),
+        hallNoteEl: document.getElementById('hallNoteEl'),
+        announcementEl: document.getElementById('announcementEl'),
+        topOrdersBtn: document.getElementById('topOrdersBtn'),
+        topOrdersLabel: document.getElementById('topOrdersLabel'),
+        quickWaBtn: document.getElementById('quickWaBtn'),
+        quickCallBtn: document.getElementById('quickCallBtn'),
+        quickShareBtn: document.getElementById('quickShareBtn'),
+        searchInput: document.getElementById('searchInput'),
+        openAiTopBtn: document.getElementById('openAiTopBtn'),
+        categoriesBar: document.getElementById('categoriesBar'),
+        featuredStripSection: document.getElementById('featuredStripSection'),
+        featuredStripScroll: document.getElementById('featuredStripScroll'),
+        menuContainer: document.getElementById('menuContainer'),
+        phonesGrid: document.getElementById('phonesGrid'),
+        footerB1Name: document.getElementById('footerB1Name'),
+        footerB1Addr: document.getElementById('footerB1Addr'),
+        footerB2Name: document.getElementById('footerB2Name'),
+        footerB2Addr: document.getElementById('footerB2Addr'),
+        aiFabBtn: document.getElementById('aiFabBtn'),
+        cartFloatingBar: document.getElementById('cartFloatingBar'),
+        cartBarCount: document.getElementById('cartBarCount'),
+        cartBarTotal: document.getElementById('cartBarTotal'),
+        aiModal: document.getElementById('aiModal'),
+        aiModalBody: document.getElementById('aiModalBody'),
+        aiBranchStatus: document.getElementById('aiBranchStatus'),
+        closeAiModalBtn: document.getElementById('closeAiModalBtn'),
+        aiMessages: document.getElementById('aiMessages'),
+        aiForm: document.getElementById('aiForm'),
+        aiInput: document.getElementById('aiInput'),
+        cartModal: document.getElementById('cartModal'),
+        cartBranchSubtitle: document.getElementById('cartBranchSubtitle'),
+        closeCartModalBtn: document.getElementById('closeCartModalBtn'),
+        cartItemsList: document.getElementById('cartItemsList'),
+        orderTypeBtns: document.querySelectorAll('.order-type-btn'),
+        checkoutForm: document.getElementById('checkoutForm'),
+        custName: document.getElementById('custName'),
+        custPhone: document.getElementById('custPhone'),
+        custAddressWrap: document.getElementById('custAddressWrap'),
+        custAddress: document.getElementById('custAddress'),
+        custNotes: document.getElementById('custNotes'),
+        summarySubtotal: document.getElementById('summarySubtotal'),
+        summaryDelivery: document.getElementById('summaryDelivery'),
+        summaryGrandTotal: document.getElementById('summaryGrandTotal'),
+        thermalPrintBtn: document.getElementById('thermalPrintBtn'),
+        thermalPrintFrame: document.getElementById('thermalPrintFrame')
+      };
+
+      // ==================== UTILITIES ====================
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        var el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        els.toastContainer.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 2600);
+      }
+
+      function triggerButtonAddedFeedback(btnEl, defaultText) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(25);
+          }
+        } catch (err) {}
+        if (!btnEl) return;
+        btnEl.classList.add('added-state');
+        btnEl.textContent = '✓ تمت الإضافة';
+        setTimeout(function () {
+          if (btnEl) {
+            btnEl.classList.remove('added-state');
+            btnEl.textContent = defaultText || '+ أضف';
+          }
+        }, 900);
+      }
+
+      function getBranchInfo(branchKey) {
+        var key = branchKey || state.branch;
+        var s = state.settings || FALLBACK_SETTINGS;
+        if (key === 'b2') {
+          return {
+            key: 'b2',
+            name: s.branch2_name || FALLBACK_SETTINGS.branch2_name,
+            address: s.branch2_address || FALLBACK_SETTINGS.branch2_address,
+            whatsapp: String(s.branch2_whatsapp || FALLBACK_SETTINGS.branch2_whatsapp).replace(/[^\d]/g, '') || '201094886661',
+            deliveryFee: safeInt(s.delivery_fee_b2 !== undefined ? s.delivery_fee_b2 : 25, 25)
+          };
+        }
+        return {
+          key: 'b1',
+          name: s.branch1_name || FALLBACK_SETTINGS.branch1_name,
+          address: s.branch1_address || FALLBACK_SETTINGS.branch1_address,
+          whatsapp: String(s.branch1_whatsapp || FALLBACK_SETTINGS.branch1_whatsapp).replace(/[^\d]/g, '') || '201200044129',
+          deliveryFee: safeInt(s.delivery_fee_b1 !== undefined ? s.delivery_fee_b1 : 25, 25)
+        };
+      }
+
+      function getBranchProducts() {
+        var isB1 = state.branch === 'b1';
+        return state.products.filter(function (p) {
+          return isB1 ? Boolean(p.available_b1) : Boolean(p.available_b2);
+        });
+      }
+
+      function isProductAvailableInBranch(productId) {
+        var p = state.products.find(function (item) { return item.id === productId; });
+        if (!p) return false;
+        return state.branch === 'b1' ? Boolean(p.available_b1) : Boolean(p.available_b2);
+      }
+
+      function getOrderedCategories(productsList) {
+        var present = {};
+        productsList.forEach(function (p) {
+          if (p.category) present[p.category] = true;
+        });
+        var ordered = [];
+        CATEGORY_ORDER.forEach(function (c) {
+          if (present[c]) {
+            ordered.push(c);
+            delete present[c];
+          }
+        });
+        Object.keys(present).forEach(function (c) {
+          ordered.push(c);
+        });
+        return ordered;
+      }
+
+      // ==================== STORAGE PERSISTENCE ====================
+      function loadLocalState() {
+        try {
+          var savedBranch = localStorage.getItem(STORAGE_KEYS.BRANCH);
+          if (savedBranch === 'b1' || savedBranch === 'b2') {
+            state.branch = savedBranch;
+          }
+
+          var rawCache = localStorage.getItem(STORAGE_KEYS.CACHE);
+          if (rawCache) {
+            var parsed = safeJsonParse(rawCache, null);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.settings && typeof parsed.settings === 'object') {
+                state.settings = Object.assign({}, FALLBACK_SETTINGS, parsed.settings);
+              }
+              var cleanCachedProducts = sanitizeProductsList(parsed.products);
+              if (cleanCachedProducts.length > 0) {
+                state.products = cleanCachedProducts;
+                state.hasCache = true;
+              }
+            }
+          }
+
+          var rawCart = localStorage.getItem(STORAGE_KEYS.CART);
+          if (rawCart) {
+            var parsedCart = safeJsonParse(rawCart, []);
+            if (Array.isArray(parsedCart)) {
+              state.cart = parsedCart.filter(function (c) {
+                return c && typeof c === 'object' && c.id && c.name;
+              }).map(function (c) {
+                return {
+                  id: String(c.id),
+                  name: String(c.name),
+                  label: String(c.label || 'وجبة'),
+                  unitPrice: safeInt(c.unitPrice, 0),
+                  qty: Math.max(1, safeInt(c.qty, 1))
+                };
+              });
+            }
+          }
+
+          var rawCust = localStorage.getItem(STORAGE_KEYS.CUSTOMER);
+          if (rawCust) {
+            var cust = safeJsonParse(rawCust, null);
+            if (cust && typeof cust === 'object') {
+              els.custName.value = String(cust.name || '');
+              els.custPhone.value = String(cust.phone || '');
+              els.custAddress.value = String(cust.address || '');
+            }
+          }
+        } catch (err) {}
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+        } catch (err) {}
+      }
+
+      function saveCustomer() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CUSTOMER, JSON.stringify({
+            name: els.custName.value.trim(),
+            phone: els.custPhone.value.trim(),
+            address: els.custAddress.value.trim()
+          }));
+        } catch (err) {}
+      }
+
+      function saveCache() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CACHE, JSON.stringify({
+            settings: state.settings,
+            products: state.products,
+            cachedAt: Date.now()
+          }));
+        } catch (err) {}
+      }
+
+      // ==================== SPEECH SYNTHESIS (ZERO MUTE/UNMUTE UI) ====================
+      var cachedArabicVoice = null;
+
+      function pickBestArabicVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        var voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return null;
+        var egypt = voices.find(function (v) { return (v.lang || '').toLowerCase().indexOf('ar-eg') !== -1; });
+        if (egypt) return egypt;
+        var anyAr = voices.find(function (v) { return (v.lang || '').toLowerCase().indexOf('ar') === 0; });
+        return anyAr || null;
+      }
+
+      if ('speechSynthesis' in window) {
+        if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+          window.speechSynthesis.onvoiceschanged = function () {
+            cachedArabicVoice = pickBestArabicVoice();
+          };
+        }
+        cachedArabicVoice = pickBestArabicVoice();
+      }
+
+      function unlockSpeechEngine() {
+        if (state.speechUnlocked || !('speechSynthesis' in window)) return;
+        state.speechUnlocked = true;
+        try {
+          var warmup = new SpeechSynthesisUtterance('');
+          warmup.volume = 0;
+          warmup.lang = 'ar-EG';
+          window.speechSynthesis.speak(warmup);
+        } catch (err) {}
+      }
+
+      function speakEgyptian(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        state.speechUnlocked = true;
+        try {
+          window.speechSynthesis.cancel();
+          var cleanText = String(text)
+            .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+            .replace(/[*★•✓]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!cleanText) return;
+
+          var utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = 'ar-EG';
+          utter.rate = 1.08;
+          utter.pitch = 1.05;
+          var voice = cachedArabicVoice || pickBestArabicVoice();
+          if (voice) utter.voice = voice;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {}
+      }
+
+      document.addEventListener('touchstart', function (e) {
+        if (!e.target.closest('.ai-quick-chip, #openAiTopBtn, #aiFabBtn, #aiForm')) {
+          unlockSpeechEngine();
+        }
+      }, { once: true, passive: true });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.ai-quick-chip, #openAiTopBtn, #aiFabBtn, #aiForm')) {
+          unlockSpeechEngine();
+        }
+      }, { once: true });
+
+      // ==================== RENDERING UI ====================
+      function renderSettingsUI() {
+        var s = state.settings || FALLBACK_SETTINGS;
+        els.restaurantNameEl.textContent = s.restaurant_name || FALLBACK_SETTINGS.restaurant_name;
+        els.taglineEl.textContent = s.tagline || FALLBACK_SETTINGS.tagline;
+        els.hallNoteEl.textContent = '✨ ' + (s.hall_note || FALLBACK_SETTINGS.hall_note);
+        els.announcementEl.textContent = s.announcement || FALLBACK_SETTINGS.announcement;
+        els.heroBannerImg.src = (s.banner_image || 'storefront.jpg').trim() || 'storefront.jpg';
+
+        var b1 = getBranchInfo('b1');
+        var b2 = getBranchInfo('b2');
+        els.b1TitleText.textContent = b1.name;
+        els.b1AddrText.textContent = b1.address;
+        els.b2TitleText.textContent = b2.name;
+        els.b2AddrText.textContent = b2.address;
+        els.footerB1Name.textContent = b1.name;
+        els.footerB1Addr.textContent = b1.address;
+        els.footerB2Name.textContent = b2.name;
+        els.footerB2Addr.textContent = b2.address;
+
+        var activeBranch = getBranchInfo(state.branch);
+        els.btnBranch1.classList.toggle('active', state.branch === 'b1');
+        els.btnBranch2.classList.toggle('active', state.branch === 'b2');
+        els.activeBranchDeliveryLabel.textContent = 'التوصيل: ' + activeBranch.deliveryFee + ' ج.م';
+        els.aiBranchStatus.textContent = 'متصل حالياً بـ: ' + activeBranch.name + ' (حساب دقيق بالمليم)';
+        els.cartBranchSubtitle.textContent = 'الطلب موجه إلى: ' + activeBranch.name;
+
+        var rawPhones = String(s.phones || FALLBACK_SETTINGS.phones);
+        var phoneParts = rawPhones.split(/[-–,/]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+        if (phoneParts.length === 0) {
+          phoneParts = ['01200044129', '01094886661', '01279533505'];
+        }
+        els.quickCallBtn.href = 'tel:' + phoneParts[0].replace(/[^\d+]/g, '');
+        els.phonesGrid.innerHTML = phoneParts.map(function (num) {
+          var tel = num.replace(/[^\d+]/g, '');
+          return '<a class="phone-call-btn" href="tel:' + escapeHtml(tel) + '">📞 ' + escapeHtml(num) + '</a>';
+        }).join('');
+      }
+
+      function renderSkeletons() {
+        var skelHtml = '<div class="products-grid">';
+        for (var i = 0; i < 4; i++) {
+          skelHtml +=
+            '<div class="skeleton-card">' +
+              '<div class="skel-row">' +
+                '<div class="skel-circle"></div>' +
+                '<div class="skel-lines">' +
+                  '<div class="skel-line short"></div>' +
+                  '<div class="skel-line med"></div>' +
+                  '<div class="skel-line"></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="skel-btn"></div>' +
+            '</div>';
+        }
+        skelHtml += '</div>';
+        els.menuContainer.innerHTML = skelHtml;
+      }
+
+      function renderCategoriesBar() {
+        var branchProducts = getBranchProducts();
+        var cats = getOrderedCategories(branchProducts);
+
+        if (state.selectedCategory !== 'ALL' && cats.indexOf(state.selectedCategory) === -1) {
+          state.selectedCategory = 'ALL';
+        }
+
+        var html = '<button type="button" class="cat-pill ' + (state.selectedCategory === 'ALL' ? 'active' : '') + '" data-cat="ALL">الكل (' + branchProducts.length + ')</button>';
+        cats.forEach(function (cat) {
+          var count = branchProducts.filter(function (p) { return p.category === cat; }).length;
+          html += '<button type="button" class="cat-pill ' + (state.selectedCategory === cat ? 'active' : '') + '" data-cat="' + escapeHtml(cat) + '">' + escapeHtml(cat) + ' (' + count + ')</button>';
+        });
+
+        els.categoriesBar.innerHTML = html;
+      }
+
+      function renderFeaturedStrip() {
+        if (state.isInitialLoading) {
+          els.featuredStripSection.classList.add('hidden');
+          return;
+        }
+        var branchProducts = getBranchProducts();
+        var featuredItems = branchProducts.filter(function (p) { return Boolean(p.featured); });
+
+        if (featuredItems.length === 0) {
+          els.featuredStripSection.classList.add('hidden');
+          return;
+        }
+
+        var html = '';
+        featuredItems.forEach(function (p) {
+          var priceObj = p.prices[0];
+          var safeId = escapeHtml(p.id);
+          var safeImg = escapeHtml(p.image || 'storefront.jpg');
+          html +=
+            '<div class="featured-h-card">' +
+              '<span class="featured-top-badge">الأكثر طلباً</span>' +
+              '<div class="featured-h-body">' +
+                '<img class="featured-circle-img" src="' + safeImg + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'storefront.jpg\';">' +
+                '<div class="featured-h-meta">' +
+                  '<h3 class="featured-h-name">' + escapeHtml(p.name) + '</h3>' +
+                  '<div class="featured-h-cat">' + escapeHtml(p.category) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="featured-h-footer">' +
+                '<button type="button" class="featured-h-add" data-id="' + safeId + '">+ أضف</button>' +
+                '<span class="featured-h-price">' + escapeHtml(priceObj.price) + ' ج.م</span>' +
+              '</div>' +
+            '</div>';
+        });
+
+        els.featuredStripScroll.innerHTML = html;
+        els.featuredStripSection.classList.remove('hidden');
+      }
+
+      function buildProductCardHtml(p) {
+        var prices = p.prices;
+        var selectedIdx = state.selectedSizes[p.id];
+        if (selectedIdx === undefined || selectedIdx < 0 || selectedIdx >= prices.length) {
+          selectedIdx = 0;
+          state.selectedSizes[p.id] = 0;
+        }
+        var currentPriceObj = prices[selectedIdx];
+        var safeId = escapeHtml(p.id);
+        var safeImg = escapeHtml(p.image || 'storefront.jpg');
+
+        var sizesHtml = '';
+        prices.forEach(function (pr, idx) {
+          sizesHtml +=
+            '<button type="button" class="size-pill ' + (idx === selectedIdx ? 'active' : '') + '" data-id="' + safeId + '" data-idx="' + idx + '">' +
+              '<span>' + escapeHtml(pr.label) + '</span>' +
+              '<span class="size-price">' + escapeHtml(pr.price) + ' ج.م</span>' +
+            '</button>';
+        });
+
+        return (
+          '<article class="product-card ' + (p.featured ? 'featured-card' : '') + '" data-id="' + safeId + '">' +
+            '<div class="product-top">' +
+              '<img class="product-img" src="' + safeImg + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'storefront.jpg\';">' +
+              '<div class="product-details">' +
+                '<div class="product-tags">' +
+                  (p.featured ? '<span class="tag tag-featured">★ مميز</span>' : '') +
+                  (p.serves > 1 ? '<span class="tag tag-serves">يكفي ' + escapeHtml(p.serves) + ' أفراد</span>' : '') +
+                '</div>' +
+                '<h3 class="product-title">' + escapeHtml(p.name) + '</h3>' +
+                (p.description ? '<p class="product-desc">' + escapeHtml(p.description) + '</p>' : '') +
+              '</div>' +
+            '</div>' +
+            (prices.length > 1 ? '<div class="size-pills">' + sizesHtml + '</div>' : '') +
+            '<div class="product-price-bar">' +
+              '<span class="active-price-lbl">' + escapeHtml(currentPriceObj.label) + '</span>' +
+              '<span class="active-price-val">' + escapeHtml(currentPriceObj.price) + ' ج.م</span>' +
+            '</div>' +
+            '<button type="button" class="wide-add-btn" data-id="' + safeId + '">+ أضف</button>' +
+          '</article>'
+        );
+      }
+
+      function renderMenu() {
+        if (state.isInitialLoading) {
+          renderSkeletons();
+          return;
+        }
+
+        var branchProducts = getBranchProducts();
+        var query = normalizeArabic(state.search);
+
+        var filtered = branchProducts.filter(function (p) {
+          if (state.selectedCategory !== 'ALL' && p.category !== state.selectedCategory) {
+            return false;
+          }
+          if (query) {
+            var n = normalizeArabic(p.name);
+            var d = normalizeArabic(p.description);
+            var c = normalizeArabic(p.category);
+            return n.indexOf(query) !== -1 || d.indexOf(query) !== -1 || c.indexOf(query) !== -1;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          els.menuContainer.innerHTML = '<div class="products-grid"><div class="empty-state">لا توجد أصناف مطابقة في هذا الفرع حالياً.</div></div>';
+          return;
+        }
+
+        var html = '';
+        if (state.selectedCategory === 'ALL' && !query) {
+          var cats = getOrderedCategories(filtered);
+          cats.forEach(function (cat) {
+            var items = filtered.filter(function (p) { return p.category === cat; });
+            html +=
+              '<div class="section-heading">' +
+                '<h2>' + escapeHtml(cat) + '</h2>' +
+                '<span>' + items.length + ' صنف</span>' +
+              '</div>' +
+              '<div class="products-grid">' +
+                items.map(buildProductCardHtml).join('') +
+              '</div>';
+          });
+        } else {
+          var title = state.selectedCategory === 'ALL' ? 'نتائج البحث' : state.selectedCategory;
+          html =
+            '<div class="section-heading">' +
+              '<h2>' + escapeHtml(title) + '</h2>' +
+              '<span>' + filtered.length + ' صنف</span>' +
+            '</div>' +
+            '<div class="products-grid">' +
+              filtered.map(buildProductCardHtml).join('') +
+            '</div>';
+        }
+
+        els.menuContainer.innerHTML = html;
+      }
+
+      // ==================== CART LOGIC (< 50ms) ====================
+      function addToCart(product, priceObj, qtyToAdd) {
+        var qty = Math.max(1, safeInt(qtyToAdd, 1));
+        var unitPrice = safeInt(priceObj.price, 0);
+        var label = String(priceObj.label || 'وجبة');
+
+        var existing = state.cart.find(function (c) {
+          return c.id === product.id && c.label === label;
+        });
+
+        if (existing) {
+          existing.qty += qty;
+          existing.unitPrice = unitPrice;
+          existing.name = product.name;
+        } else {
+          state.cart.push({
+            id: product.id,
+            name: product.name,
+            label: label,
+            unitPrice: unitPrice,
+            qty: qty
+          });
+        }
+
+        saveCart();
+        updateCartUI();
+      }
+
+      function changeCartQty(productId, label, delta) {
+        var idx = state.cart.findIndex(function (c) {
+          return c.id === productId && c.label === label;
+        });
+        if (idx === -1) return;
+
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+
+        saveCart();
+        updateCartUI();
+        if (!els.cartModal.classList.contains('hidden')) {
+          renderCartModalItems();
+        }
+      }
+
+      function getCartTotals() {
+        var count = 0;
+        var subtotal = 0;
+        state.cart.forEach(function (item) {
+          var q = safeInt(item.qty, 0);
+          var p = safeInt(item.unitPrice, 0);
+          count += q;
+          subtotal += q * p;
+        });
+        var branch = getBranchInfo(state.branch);
+        var deliveryFee = (state.orderType === 'delivery' && count > 0) ? branch.deliveryFee : 0;
+        return {
+          count: count,
+          subtotal: subtotal,
+          deliveryFee: deliveryFee,
+          grandTotal: subtotal + deliveryFee
+        };
+      }
+
+      function updateCartUI() {
+        var totals = getCartTotals();
+        els.topOrdersLabel.textContent = 'طلباتي (' + totals.count + ')';
+        els.cartBarCount.textContent = totals.count;
+        els.cartBarTotal.textContent = totals.subtotal + ' ج.م';
+
+        if (totals.count > 0) {
+          els.cartFloatingBar.classList.remove('hidden');
+          els.aiFabBtn.classList.remove('no-cart');
+        } else {
+          els.cartFloatingBar.classList.add('hidden');
+          els.aiFabBtn.classList.add('no-cart');
+        }
+
+        els.summarySubtotal.textContent = totals.subtotal + ' ج.م';
+        els.summaryDelivery.textContent = totals.deliveryFee + ' ج.م';
+        els.summaryGrandTotal.textContent = totals.grandTotal + ' ج.م';
+      }
+
+      function renderCartModalItems() {
+        if (state.cart.length === 0) {
+          els.cartItemsList.innerHTML = '<div class="empty-state">سلة الطلبات فارغة حالياً.</div>';
+          updateCartUI();
+          return;
+        }
+
+        var html = '';
+        state.cart.forEach(function (item) {
+          var lineTotal = safeInt(item.unitPrice, 0) * safeInt(item.qty, 0);
+          var avail = isProductAvailableInBranch(item.id);
+          html +=
+            '<div class="cart-item-row">' +
+              '<div class="cart-item-info">' +
+                '<div class="cart-item-name">' + escapeHtml(item.name) + ' (' + escapeHtml(item.label) + ')</div>' +
+                '<div class="cart-item-meta">' + escapeHtml(item.unitPrice) + ' ج.م × ' + escapeHtml(item.qty) + ' = <strong>' + lineTotal + ' ج.م</strong></div>' +
+                (!avail ? '<div class="cart-item-unavail">تنبيه: هذا الصنف غير متاح حالياً في هذا الفرع</div>' : '') +
+              '</div>' +
+              '<div class="qty-control">' +
+                '<button type="button" class="qty-btn cart-inc" data-id="' + escapeHtml(item.id) + '" data-label="' + escapeHtml(item.label) + '">+</button>' +
+                '<span class="qty-val">' + escapeHtml(item.qty) + '</span>' +
+                '<button type="button" class="qty-btn minus cart-dec" data-id="' + escapeHtml(item.id) + '" data-label="' + escapeHtml(item.label) + '">-</button>' +
+              '</div>' +
+            '</div>';
+        });
+
+        els.cartItemsList.innerHTML = html;
+        updateCartUI();
+      }
+
+      function openCartModal() {
+        renderCartModalItems();
+        els.cartModal.classList.remove('hidden');
+      }
+
+      // ==================== ZERO-DELAY THERMAL PRINTING (80mm & 58mm) ====================
+      function printThermalReceipt() {
+        if (state.cart.length === 0) {
+          showToast('سلة الطلبات فارغة، أضف أصنافاً أولاً');
+          return;
+        }
+
+        var branch = getBranchInfo(state.branch);
+        var totals = getCartTotals();
+        var custName = els.custName.value.trim() || 'عميل كش ملك';
+        var custPhone = els.custPhone.value.trim() || '-';
+        var custAddress = els.custAddress.value.trim();
+        var custNotes = els.custNotes.value.trim();
+        var orderTypeLabel = state.orderType === 'delivery'
+          ? 'توصيل للمنزل'
+          : (state.orderType === 'takeaway' ? 'استلام من الفرع' : 'صالة (بدون رسوم خدمة)');
+        var nowStr = new Date().toLocaleString('ar-EG');
+
+        var rowsHtml = state.cart.map(function (item) {
+          var lineTotal = safeInt(item.unitPrice, 0) * safeInt(item.qty, 0);
+          return (
+            '<tr>' +
+              '<td class="c-qty">' + escapeHtml(item.qty) + '</td>' +
+              '<td class="c-item">' + escapeHtml(item.name) + ' (' + escapeHtml(item.label) + ')</td>' +
+              '<td class="c-price">' + lineTotal + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        var receiptHtml =
+          '<!DOCTYPE html>' +
+          '<html lang="ar" dir="rtl">' +
+          '<head>' +
+            '<meta charset="UTF-8">' +
+            '<title>فاتورة مطعم كش ملك</title>' +
+            '<style>' +
+              '@page { margin: 0; }' +
+              '@media print {' +
+                'html, body { width: 100%; max-width: 72mm; margin: 0; padding: 4mm; background: #FFFFFF !important; color: #000000 !important; font-family: Tahoma, Arial, monospace; font-size: 12px; }' +
+              '}' +
+              'html, body { width: 100%; max-width: 72mm; margin: 0; padding: 4mm; background: #FFFFFF !important; color: #000000 !important; font-family: Tahoma, Arial, monospace; font-size: 12px; line-height: 1.45; box-sizing: border-box; }' +
+              '.center { text-align: center; }' +
+              '.title { font-size: 16px; font-weight: 900; margin: 0 0 2px; }' +
+              '.sub { font-size: 11px; margin: 0 0 4px; }' +
+              '.hr { border-top: 1px dashed #000; margin: 6px 0; }' +
+              '.meta { font-size: 11px; margin: 2px 0; }' +
+              'table { width: 100%; border-collapse: collapse; margin: 6px 0; }' +
+              'th, td { padding: 4px 2px; border-bottom: 1px dotted #999; text-align: right; vertical-align: top; }' +
+              'th { font-size: 11px; border-bottom: 1px solid #000; }' +
+              '.c-qty { width: 14%; text-align: center; font-weight: 700; }' +
+              '.c-item { width: 62%; }' +
+              '.c-price { width: 24%; text-align: left; font-weight: 700; }' +
+              '.sum-row { display: flex; justify-content: space-between; font-size: 12px; margin: 2px 0; }' +
+              '.sum-row.grand { font-size: 15px; font-weight: 900; border-top: 1px solid #000; padding-top: 4px; margin-top: 4px; }' +
+            '</style>' +
+          '</head>' +
+          '<body>' +
+            '<div class="center">' +
+              '<div class="title">' + escapeHtml(state.settings.restaurant_name || 'مطعم كش ملك') + '</div>' +
+              '<div class="sub">' + escapeHtml(branch.name) + '</div>' +
+              '<div class="sub">' + escapeHtml(branch.address) + '</div>' +
+            '</div>' +
+            '<div class="hr"></div>' +
+            '<div class="meta"><strong>نوع الطلب:</strong> ' + escapeHtml(orderTypeLabel) + '</div>' +
+            '<div class="meta"><strong>التاريخ:</strong> ' + escapeHtml(nowStr) + '</div>' +
+            '<div class="meta"><strong>العميل:</strong> ' + escapeHtml(custName) + '</div>' +
+            '<div class="meta"><strong>الموبايل:</strong> ' + escapeHtml(custPhone) + '</div>' +
+            (state.orderType === 'delivery' && custAddress ? '<div class="meta"><strong>العنوان:</strong> ' + escapeHtml(custAddress) + '</div>' : '') +
+            (custNotes ? '<div class="meta"><strong>ملاحظات:</strong> ' + escapeHtml(custNotes) + '</div>' : '') +
+            '<div class="hr"></div>' +
+            '<table>' +
+              '<thead><tr><th class="c-qty">كمية</th><th class="c-item">الصنف</th><th class="c-price">السعر</th></tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+            '<div class="sum-row"><span>المجموع الفرعي:</span><span>' + totals.subtotal + ' ج.م</span></div>' +
+            '<div class="sum-row"><span>رسوم التوصيل:</span><span>' + totals.deliveryFee + ' ج.م</span></div>' +
+            '<div class="sum-row grand"><span>الإجمالي النهائي:</span><span>' + totals.grandTotal + ' ج.م</span></div>' +
+            '<div class="hr"></div>' +
+            '<div class="center sub">شكراً لاختياركم مطعم كش ملك — بالهنا والشفا</div>' +
+          '</body>' +
+          '</html>';
+
+        try {
+          var frame = els.thermalPrintFrame;
+          var doc = frame.contentWindow ? frame.contentWindow.document : frame.contentDocument;
+          doc.open();
+          doc.write(receiptHtml);
+          doc.close();
+          if (frame.contentWindow) {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+          }
+        } catch (err) {
+          showToast('تعذر فتح نافذة الطباعة على هذا المتصفح');
+        }
+      }
+
+      // ==================== DETERMINISTIC EGYPTIAN MATH AI ENGINE (< 50ms) ====================
+      var ARABIC_DIGITS_MAP = {
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+        '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'
+      };
+
+      function normalizeArabic(text) {
+        return String(text || '')
+          .replace(/[\u064B-\u065F\u0670]/g, '')
+          .replace(/[٠-٩]/g, function (d) { return ARABIC_DIGITS_MAP[d] || d; })
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/ة/g, 'ه')
+          .replace(/ى/g, 'ي')
+          .replace(/ؤ/g, 'و')
+          .replace(/ئ/g, 'ي')
+          .toLowerCase()
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      var WORD_NUMBERS = {
+        'واحد': 1, 'واحده': 1, 'فرد': 1,
+        'اتنين': 2, 'اثنين': 2, 'جوز': 2, 'تنين': 2,
+        'تلاته': 3, 'ثلاثه': 3, 'تلات': 3, 'ثلاث': 3,
+        'اربعه': 4, 'اربع': 4,
+        'خمسه': 5, 'خمس': 5,
+        'سته': 6, 'ست': 6,
+        'سبعه': 7, 'سبع': 7,
+        'تمانيه': 8, 'ثمانيه': 8, 'تمن': 8,
+        'تسعه': 9, 'تسع': 9,
+        'عشره': 10, 'عشر': 10,
+        'حداشر': 11, 'اتناشر': 12
+      };
+
+      function extractNumberFromText(normText) {
+        var digitMatch = normText.match(/\b(\d+)\b/);
+        if (digitMatch) {
+          return parseInt(digitMatch[1], 10);
+        }
+        var words = normText.split(' ');
+        for (var i = 0; i < words.length; i++) {
+          if (WORD_NUMBERS[words[i]] !== undefined) {
+            return WORD_NUMBERS[words[i]];
+          }
+        }
+        return null;
+      }
+
+      function pickSizeForProduct(product, contextNorm) {
+        var prices = product.prices;
+        if (prices.length === 1) return prices[0];
+
+        if (contextNorm.indexOf('ربع') !== -1) {
+          var q = prices.find(function (pr) { return normalizeArabic(pr.label).indexOf('ربع') !== -1; });
+          if (q) return q;
+        }
+        if (contextNorm.indexOf('نص') !== -1 || contextNorm.indexOf('نصف') !== -1) {
+          var h = prices.find(function (pr) { return normalizeArabic(pr.label).indexOf('نص') !== -1; });
+          if (h) return h;
+        }
+        if (contextNorm.indexOf('كيلو') !== -1) {
+          var k = prices.find(function (pr) {
+            var nl = normalizeArabic(pr.label);
+            return nl === 'كيلو' || (nl.indexOf('كيلو') !== -1 && nl.indexOf('ربع') === -1 && nl.indexOf('نص') === -1);
+          });
+          if (k) return k;
+        }
+        if (contextNorm.indexOf('فرخه كامله') !== -1 || contextNorm.indexOf('كامله') !== -1) {
+          var fk = prices.find(function (pr) { return normalizeArabic(pr.label).indexOf('كامل') !== -1; });
+          if (fk) return fk;
+        }
+        if (contextNorm.indexOf('صغير') !== -1) {
+          var sm = prices.find(function (pr) { return normalizeArabic(pr.label).indexOf('صغير') !== -1; });
+          if (sm) return sm;
+        }
+        if (contextNorm.indexOf('وسط') !== -1) {
+          var md = prices.find(function (pr) { return normalizeArabic(pr.label).indexOf('وسط') !== -1; });
+          if (md) return md;
+        }
+        if (contextNorm.indexOf('كبير') !== -1) {
+          var lg = prices.find(function (pr) { return normalizeArabic(pr.label).indexOf('كبير') !== -1; });
+          if (lg) return lg;
+        }
+        return prices[0];
+      }
+
+      function computeBudgetCombo(budget, branchProducts) {
+        var candidates = [];
+        branchProducts.forEach(function (p) {
+          p.prices.forEach(function (pr) {
+            var price = safeInt(pr.price, 0);
+            if (price > 0 && price <= budget) {
+              var score = price;
+              if (p.featured) score += 80;
+              if (p.category === 'وجبات عائلية' || p.category === 'الصواني' || p.category === 'وجبات فردية' || p.category === 'المشويات' || p.category === 'الطواجن والحواوشي') {
+                score += 60;
+              }
+              if (p.category === 'السلطات والشوربة' || p.category === 'المقبلات') {
+                score -= 20;
+              }
+              candidates.push({ product: p, priceObj: pr, price: price, score: score });
+            }
+          });
+        });
+
+        candidates.sort(function (a, b) { return b.score - a.score; });
+
+        var chosen = [];
+        var usedProductIds = {};
+        var total = 0;
+
+        for (var i = 0; i < candidates.length; i++) {
+          var cand = candidates[i];
+          if (usedProductIds[cand.product.id]) continue;
+          if (total + cand.price <= budget) {
+            if (total === 0 && budget >= 120 && (cand.product.category === 'السلطات والشوربة' || cand.product.category === 'المقبلات')) {
+              continue;
+            }
+            chosen.push({ product: cand.product, priceObj: cand.priceObj, qty: 1 });
+            usedProductIds[cand.product.id] = true;
+            total += cand.price;
+          }
+          if (total >= budget - 20 || chosen.length >= 4) break;
+        }
+
+        if (total < budget) {
+          var sides = candidates.filter(function (c) {
+            return !usedProductIds[c.product.id] && (c.product.category === 'المقبلات' || c.product.category === 'السلطات والشوربة');
+          }).sort(function (a, b) { return b.price - a.price; });
+
+          for (var j = 0; j < sides.length; j++) {
+            if (total + sides[j].price <= budget) {
+              chosen.push({ product: sides[j].product, priceObj: sides[j].priceObj, qty: 1 });
+              usedProductIds[sides[j].product.id] = true;
+              total += sides[j].price;
+            }
+            if (chosen.length >= 5) break;
+          }
+        }
+
+        return { items: chosen, total: total, remaining: budget - total };
+      }
+
+      function computeGuestCombo(guests, branchProducts) {
+        var groupItems = branchProducts.filter(function (p) {
+          return (p.category === 'الصواني' || p.category === 'وجبات عائلية' || p.serves >= 2) && p.prices.length > 0;
+        });
+
+        var exactOrBest = groupItems.slice().sort(function (a, b) {
+          var diffA = Math.abs((a.serves || 1) - guests);
+          var diffB = Math.abs((b.serves || 1) - guests);
+          if (diffA !== diffB) return diffA - diffB;
+          if (a.featured !== b.featured) return a.featured ? -1 : 1;
+          return (a.prices[0].price || 0) - (b.prices[0].price || 0);
+        });
+
+        var chosen = [];
+        var total = 0;
+        var coveredServes = 0;
+
+        if (exactOrBest.length > 0) {
+          var best = exactOrBest[0];
+          var bestServes = Math.max(1, safeInt(best.serves, 1));
+
+          if (bestServes >= guests - 1 || guests <= 3) {
+            chosen.push({ product: best, priceObj: best.prices[0], qty: 1 });
+            total += safeInt(best.prices[0].price, 0);
+            coveredServes += bestServes;
+
+            if (coveredServes < guests && exactOrBest.length > 1) {
+              for (var k = 1; k < exactOrBest.length; k++) {
+                var second = exactOrBest[k];
+                var secServes = Math.max(1, safeInt(second.serves, 1));
+                if (coveredServes + secServes <= guests + 2) {
+                  chosen.push({ product: second, priceObj: second.prices[0], qty: 1 });
+                  total += safeInt(second.prices[0].price, 0);
+                  coveredServes += secServes;
+                  break;
+                }
+              }
+            }
+          } else {
+            var remainingGuests = guests;
+            var used = {};
+            for (var m = 0; m < exactOrBest.length && remainingGuests > 0; m++) {
+              var item = exactOrBest[m];
+              if (used[item.id]) continue;
+              var itemServes = Math.max(1, safeInt(item.serves, 1));
+              chosen.push({ product: item, priceObj: item.prices[0], qty: 1 });
+              used[item.id] = true;
+              total += safeInt(item.prices[0].price, 0);
+              coveredServes += itemServes;
+              remainingGuests -= itemServes;
+              if (chosen.length >= 3) break;
+            }
+          }
+        }
+
+        if (chosen.length === 0) {
+          var singles = branchProducts.filter(function (p) { return p.category === 'وجبات فردية'; });
+          if (singles.length > 0) {
+            var meal = singles[0];
+            chosen.push({ product: meal, priceObj: meal.prices[0], qty: guests });
+            total = safeInt(meal.prices[0].price, 0) * guests;
+            coveredServes = guests;
+          }
+        }
+
+        return {
+          items: chosen,
+          total: total,
+          coveredServes: coveredServes,
+          perPerson: guests > 0 ? Math.round(total / guests) : total
+        };
+      }
+
+      function parseDirectOrder(normInput, branchProducts) {
+        var catalog = branchProducts.map(function (p) {
+          return { product: p, normName: normalizeArabic(p.name) };
+        }).sort(function (a, b) {
+          return b.normName.length - a.normName.length;
+        });
+
+        var remainingText = ' ' + normInput + ' ';
+        var matched = [];
+        var total = 0;
+
+        for (var i = 0; i < catalog.length; i++) {
+          var entry = catalog[i];
+          if (!entry.normName) continue;
+          var idx = remainingText.indexOf(entry.normName);
+          if (idx === -1) continue;
+
+          var beforeStart = Math.max(0, idx - 32);
+          var beforeWindow = remainingText.slice(beforeStart, idx).trim();
+          var afterWindow = remainingText.slice(idx + entry.normName.length, idx + entry.normName.length + 26).trim();
+          var combinedContext = beforeWindow + ' ' + afterWindow;
+
+          var priceObj = pickSizeForProduct(entry.product, combinedContext);
+          var cleanedBefore = beforeWindow
+            .replace(/\b(ربع|نص|نصف|كيلو|صغير|وسط|كبير|عايز|هاتلي|هات|ممكن|لو سمحت|اطلب|طلب|و)\b/g, ' ')
+            .trim();
+          var qty = extractNumberFromText(cleanedBefore) || 1;
+          qty = Math.max(1, Math.min(50, qty));
+
+          var unitPrice = safeInt(priceObj.price, 0);
+          matched.push({ product: entry.product, priceObj: priceObj, qty: qty });
+          total += unitPrice * qty;
+
+          remainingText = remainingText.slice(0, idx) + ' ' + remainingText.slice(idx + entry.normName.length);
+        }
+
+        return { items: matched, total: total };
+      }
+
+      function runSmartMathAssistant(rawQuery) {
+        var norm = normalizeArabic(rawQuery);
+        var branch = getBranchInfo(state.branch);
+        var branchProducts = getBranchProducts();
+
+        if (!norm) {
+          return {
+            text: 'أهلاً بيك في كش ملك يا باشا! منور ' + branch.name + '، قولي ميزانيتك كام أو كام فرد أو اكتبلي طلبك مباشرة وهظبطلك أحلى سفرة بالمليم!',
+            items: [],
+            mathSummary: null
+          };
+        }
+
+        if (norm.indexOf('صواني') !== -1 || norm.indexOf('صينيه') !== -1) {
+          var trays = branchProducts.filter(function (p) { return p.category === 'الصواني'; }).slice(0, 4);
+          return {
+            text: 'أحلى صواني في ' + branch.name + ' تشرّفك قدام أي حد يا باشا! اختار الصينية اللي تناسب عزومتك:',
+            items: trays.map(function (p) { return { product: p, priceObj: p.prices[0], qty: 1 }; }),
+            mathSummary: null
+          };
+        }
+
+        if (norm.indexOf('مشويات') !== -1 || norm.indexOf('شوي') !== -1 || norm.indexOf('فحم') !== -1) {
+          var grills = branchProducts.filter(function (p) { return p.category === 'المشويات'; }).slice(0, 4);
+          return {
+            text: 'ريحتها جايبة آخر الشارع! دي أشهر المشويات الطازة على الفحم في ' + branch.name + ':',
+            items: grills.map(function (p) { return { product: p, priceObj: p.prices[0], qty: 1 }; }),
+            mathSummary: null
+          };
+        }
+
+        if (norm.indexOf('توفير') !== -1 || norm.indexOf('رخيص') !== -1 || norm.indexOf('اقتصادي') !== -1) {
+          var budgetMeals = branchProducts
+            .filter(function (p) { return p.prices.length > 0 && p.prices[0].price <= 165 && p.category !== 'السلطات والشوربة'; })
+            .sort(function (a, b) { return a.prices[0].price - b.prices[0].price; })
+            .slice(0, 4);
+          var sumSaving = budgetMeals.reduce(function (acc, p) { return acc + safeInt(p.prices[0].price, 0); }, 0);
+          return {
+            text: 'جبنالك أحلى وجبات توفير في ' + branch.name + ' تشبعك وتوفر في جيبك:',
+            items: budgetMeals.map(function (p) { return { product: p, priceObj: p.prices[0], qty: 1 }; }),
+            mathSummary: budgetMeals.length ? { label: 'لو اخدتهم كلهم', total: sumSaving } : null
+          };
+        }
+
+        if (norm.indexOf('عائلي') !== -1 || norm.indexOf('عائله') !== -1 || norm.indexOf('عيله') !== -1) {
+          var fam = branchProducts.filter(function (p) { return p.category === 'وجبات عائلية'; }).slice(0, 4);
+          return {
+            text: 'أقوى وجبات عائلية من مطعم كش ملك عشان اللمة الحلوة تكمل:',
+            items: fam.map(function (p) { return { product: p, priceObj: p.prices[0], qty: 1 }; }),
+            mathSummary: null
+          };
+        }
+
+        if (norm.indexOf('بيتزا') !== -1 && norm.indexOf('طواجن') !== -1) {
+          var pt = branchProducts.filter(function (p) { return p.category === 'البيتزا' || p.category === 'الطواجن والحواوشي'; }).slice(0, 4);
+          return {
+            text: 'مكس بيتزا سخنة على طواجن بلدي ترد الروح! اختار اللي يعجبك:',
+            items: pt.map(function (p) { return { product: p, priceObj: p.prices[0], qty: 1 }; }),
+            mathSummary: null
+          };
+        }
+
+        var direct = parseDirectOrder(norm, branchProducts);
+        if (direct.items.length > 0) {
+          var spokenParts = direct.items.map(function (it) {
+            return it.qty + ' ' + it.product.name + ' ' + it.priceObj.label;
+          }).join(' و ');
+          return {
+            text: 'من عيوني يا باشا! حسبتلك طلبك بالمليم: ' + spokenParts + '، والإجمالي ' + direct.total + ' جنيه. دوس أضف الكل للسلة فوراً!',
+            items: direct.items,
+            mathSummary: { label: 'الإجمالي الدقيق للطلب', total: direct.total }
+          };
+        }
+
+        var hasGuestKeyword = /(افراد|فرد|اشخاص|شخص|عزومه|عيله|اسره|نفر|انفار)/.test(norm);
+        if (hasGuestKeyword) {
+          var guests = extractNumberFromText(norm) || 4;
+          guests = Math.max(1, Math.min(30, guests));
+          var guestCombo = computeGuestCombo(guests, branchProducts);
+          if (guestCombo.items.length > 0) {
+            return {
+              text: 'على عيني لـ ' + guests + ' أفراد! رشحتلك أحلى سفرة في ' + branch.name + ' تكفيكم بالهنا والشفا، الإجمالي بالضبط ' + guestCombo.total + ' جنيه يعني الفرد بحوالي ' + guestCombo.perPerson + ' جنيه.',
+              items: guestCombo.items,
+              mathSummary: {
+                label: 'الإجمالي لـ ' + guests + ' أفراد (متوسط الفرد ' + guestCombo.perPerson + ' ج.م)',
+                total: guestCombo.total
+              }
+            };
+          }
+        }
+
+        var hasBudgetKeyword = /(معايا|ميزاني|حدود|جنيه|ج\b|فلوس|بكام)/.test(norm);
+        var numVal = extractNumberFromText(norm);
+        if (hasBudgetKeyword || (numVal && numVal >= 40)) {
+          var budget = numVal || 300;
+          var budgetCombo = computeBudgetCombo(budget, branchProducts);
+          if (budgetCombo.items.length > 0) {
+            return {
+              text: 'بميزانية ' + budget + ' جنيه في ' + branch.name + '، ظبطتلك توليفة ممتازة بمجموع ' + budgetCombo.total + ' جنيه ويتبقى معاك ' + budgetCombo.remaining + ' جنيه!',
+              items: budgetCombo.items,
+              mathSummary: {
+                label: 'المجموع (المتبقي ' + budgetCombo.remaining + ' ج.م)',
+                total: budgetCombo.total
+              }
+            };
+          }
+          return {
+            text: 'ميزانية ' + budget + ' جنيه أقل من أقل صنف متاح حالياً، جرب مثلاً تزودها شوية أو اسألني على السندوتشات والسلطات!',
+            items: [],
+            mathSummary: null
+          };
+        }
+
+        var keywordMatches = branchProducts.filter(function (p) {
+          var words = norm.split(' ').filter(function (w) { return w.length >= 2; });
+          var hay = normalizeArabic(p.name + ' ' + p.description + ' ' + p.category);
+          return words.some(function (w) { return hay.indexOf(w) !== -1; });
+        }).slice(0, 4);
+
+        if (keywordMatches.length > 0) {
+          return {
+            text: 'لقيتلك الأصناف دي في ' + branch.name + '، اختار المقاس اللي يعجبك وأضفه للسلة:',
+            items: keywordMatches.map(function (p) { return { product: p, priceObj: p.prices[0], qty: 1 }; }),
+            mathSummary: null
+          };
+        }
+
+        return {
+          text: 'قولي بس يا باشا عايز تاكل إيه، أو معاك ميزانية كام جنيه، أو انتوا كام فرد، وأنا هحسبلك أحلى طلب في ثانية!',
+          items: [],
+          mathSummary: null
+        };
+      }
+
+      function appendAiMessage(sender, resultObj) {
+        var msgDiv = document.createElement('div');
+        msgDiv.className = 'ai-msg ' + sender;
+
+        var textEl = document.createElement('div');
+        textEl.textContent = resultObj.text;
+        msgDiv.appendChild(textEl);
+
+        if (sender === 'bot' && Array.isArray(resultObj.items) && resultObj.items.length > 0) {
+          var listDiv = document.createElement('div');
+          listDiv.className = 'ai-reco-list';
+
+          resultObj.items.forEach(function (entry) {
+            var linePrice = safeInt(entry.priceObj.price, 0) * safeInt(entry.qty, 1);
+            var row = document.createElement('div');
+            row.className = 'ai-reco-item';
+
+            var info = document.createElement('div');
+            info.className = 'ai-reco-info';
+            info.innerHTML =
+              '<div class="ai-reco-name">' + escapeHtml(entry.qty) + '× ' + escapeHtml(entry.product.name) + ' (' + escapeHtml(entry.priceObj.label) + ')</div>' +
+              '<div class="ai-reco-sub">' + linePrice + ' ج.م</div>';
+
+            var addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'ai-reco-add';
+            addBtn.textContent = '+ أضف';
+            addBtn.addEventListener('click', function () {
+              addToCart(entry.product, entry.priceObj, entry.qty);
+              triggerButtonAddedFeedback(addBtn, '+ أضف');
+              showToast('تمت إضافة ' + entry.product.name + ' للسلة');
+            });
+
+            row.appendChild(info);
+            row.appendChild(addBtn);
+            listDiv.appendChild(row);
+          });
+
+          msgDiv.appendChild(listDiv);
+
+          if (resultObj.mathSummary) {
+            var sumBox = document.createElement('div');
+            sumBox.className = 'ai-math-summary';
+            sumBox.innerHTML =
+              '<span>' + escapeHtml(resultObj.mathSummary.label) + '</span>' +
+              '<span>' + escapeHtml(resultObj.mathSummary.total) + ' ج.م</span>';
+            msgDiv.appendChild(sumBox);
+          }
+
+          var addAllBtn = document.createElement('button');
+          addAllBtn.type = 'button';
+          addAllBtn.className = 'ai-add-all-btn';
+          addAllBtn.textContent = 'أضف الكل للسلة فوراً';
+          addAllBtn.addEventListener('click', function () {
+            resultObj.items.forEach(function (entry) {
+              addToCart(entry.product, entry.priceObj, entry.qty);
+            });
+            triggerButtonAddedFeedback(addAllBtn, 'أضف الكل للسلة فوراً');
+            showToast('تمت إضافة كل الأصناف المقترحة للسلة بنجاح');
+          });
+          msgDiv.appendChild(addAllBtn);
+        }
+
+        els.aiMessages.appendChild(msgDiv);
+        els.aiModalBody.scrollTop = els.aiModalBody.scrollHeight;
+      }
+
+      function openAiModal(initialPrompt) {
+        els.aiModal.classList.remove('hidden');
+
+        if (!state.aiGreeted && !initialPrompt) {
+          state.aiGreeted = true;
+          var branch = getBranchInfo(state.branch);
+          var greeting = 'أهلاً بيك في كش ملك يا باشا! منور ' + branch.name + '، قولي ميزانيتك كام أو كام فرد وهظبطلك أحلى سفرة بالمليم!';
+          appendAiMessage('bot', { text: greeting, items: [], mathSummary: null });
+          speakEgyptian(greeting);
+        } else if (initialPrompt) {
+          state.aiGreeted = true;
+          handleAiQuery(initialPrompt);
+        }
+      }
+
+      function handleAiQuery(queryText) {
+        var clean = String(queryText || '').trim();
+        if (!clean) return;
+        appendAiMessage('user', { text: clean });
+        var reply = runSmartMathAssistant(clean);
+        appendAiMessage('bot', reply);
+        speakEgyptian(reply.text);
+      }
+
+      // ==================== WHATSAPP CHECKOUT ====================
+      function openWhatsAppUrl(url) {
+        var link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function handleCheckoutSubmit(e) {
+        e.preventDefault();
+        if (state.cart.length === 0) {
+          showToast('سلة الطلبات فارغة');
+          return;
+        }
+
+        var name = els.custName.value.trim();
+        var phone = els.custPhone.value.trim();
+        var address = els.custAddress.value.trim();
+        var notes = els.custNotes.value.trim();
+
+        if (!name || !phone) {
+          showToast('يرجى إدخال الاسم ورقم الموبايل');
+          return;
+        }
+        if (state.orderType === 'delivery' && !address) {
+          showToast('يرجى كتابة العنوان بالتفصيل للتوصيل');
+          return;
+        }
+
+        saveCustomer();
+
+        var branch = getBranchInfo(state.branch);
+        var totals = getCartTotals();
+        var orderTypeLabel = state.orderType === 'delivery'
+          ? 'توصيل للمنزل (Delivery)'
+          : (state.orderType === 'takeaway' ? 'استلام من الفرع (Takeaway)' : 'صالة (بدون رسوم خدمة)');
+
+        var lines = [];
+        lines.push('👑 *طلب جديد — ' + (state.settings.restaurant_name || 'مطعم كش ملك') + '*');
+        lines.push('📍 *الفرع:* ' + branch.name);
+        lines.push('🛵 *نوع الطلب:* ' + orderTypeLabel);
+        lines.push('------------------------');
+        lines.push('👤 *الاسم:* ' + name);
+        lines.push('📞 *الموبايل:* ' + phone);
+        if (state.orderType === 'delivery') {
+          lines.push('🏠 *العنوان:* ' + address);
+        }
+        if (notes) {
+          lines.push('📝 *ملاحظات:* ' + notes);
+        }
+        lines.push('------------------------');
+        lines.push('🍽️ *تفاصيل الطلب:*');
+
+        state.cart.forEach(function (item, i) {
+          var lineSum = safeInt(item.unitPrice, 0) * safeInt(item.qty, 0);
+          lines.push((i + 1) + '. ' + item.name + ' (' + item.label + ') × ' + item.qty + ' = ' + lineSum + ' ج.م');
+        });
+
+        lines.push('------------------------');
+        lines.push('💵 *المجموع الفرعي:* ' + totals.subtotal + ' ج.م');
+        lines.push('🚚 *رسوم التوصيل:* ' + totals.deliveryFee + ' ج.م');
+        lines.push('💰 *الإجمالي النهائي المطلوب:* ' + totals.grandTotal + ' ج.م');
+
+        var waUrl = 'https://wa.me/' + branch.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
+        openWhatsAppUrl(waUrl);
+      }
+
+      // ==================== PWA INSTALL PROMPT (ANDROID + iOS) ====================
+      function initInstallBanner() {
+        var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true;
+        if (isStandalone) return;
+
+        var ua = navigator.userAgent || '';
+        var isIos = /iphone|ipad|ipod/i.test(ua);
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+          els.installBannerText.textContent = 'ثبّت تطبيق مطعم كش ملك على هاتفك للوصول السريع والطلب أوفلاين.';
+          els.installActionBtn.classList.remove('hidden');
+          els.installBanner.classList.remove('hidden');
+        });
+
+        if (isIos) {
+          els.installBannerText.textContent = 'لتثبيت التطبيق: اضغط على زر المشاركة (Share) بالأسفل ثم اختر إضافة إلى الصفحة الرئيسية';
+          els.installActionBtn.classList.add('hidden');
+          els.installBanner.classList.remove('hidden');
+        }
+
+        els.installActionBtn.addEventListener('click', function () {
+          if (!state.deferredInstallPrompt) return;
+          state.deferredInstallPrompt.prompt();
+          state.deferredInstallPrompt.userChoice.then(function () {
+            state.deferredInstallPrompt = null;
+            els.installBanner.classList.add('hidden');
+          }).catch(function () {});
+        });
+
+        els.installCloseBtn.addEventListener('click', function () {
+          els.installBanner.classList.add('hidden');
+        });
+      }
+
+      // ==================== STALE-WHILE-REVALIDATE FETCH ====================
+      function syncFromServerInBackground() {
+        var sep = API_URL.indexOf('?') === -1 ? '?' : '&';
+        var fallbackTimer = null;
+
+        if (state.isInitialLoading) {
+          fallbackTimer = setTimeout(function () {
+            if (state.isInitialLoading) {
+              state.isInitialLoading = false;
+              renderSettingsUI();
+              renderCategoriesBar();
+              renderFeaturedStrip();
+              renderMenu();
+            }
+          }, 1800);
+        }
+
+        fetch(API_URL + sep + 't=' + Date.now(), { method: 'GET' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Network error');
+            return res.json();
+          })
+          .then(function (data) {
+            if (fallbackTimer) clearTimeout(fallbackTimer);
+            state.isInitialLoading = false;
+            if (!data || data.status !== 'ok') {
+              renderFeaturedStrip();
+              renderMenu();
+              return;
+            }
+            if (data.settings && typeof data.settings === 'object') {
+              state.settings = Object.assign({}, FALLBACK_SETTINGS, data.settings);
+            }
+            var liveProducts = sanitizeProductsList(data.products);
+            if (liveProducts.length > 0) {
+              state.products = liveProducts;
+            }
+            saveCache();
+            renderSettingsUI();
+            renderCategoriesBar();
+            renderFeaturedStrip();
+            renderMenu();
+            updateCartUI();
+          })
+          .catch(function () {
+            if (fallbackTimer) clearTimeout(fallbackTimer);
+            if (state.isInitialLoading) {
+              state.isInitialLoading = false;
+              renderSettingsUI();
+              renderCategoriesBar();
+              renderFeaturedStrip();
+              renderMenu();
+            }
+          });
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      function switchBranch(branchKey) {
+        if (branchKey !== 'b1' && branchKey !== 'b2') return;
+        state.branch = branchKey;
+        try {
+          localStorage.setItem(STORAGE_KEYS.BRANCH, branchKey);
+        } catch (err) {}
+        renderSettingsUI();
+        renderCategoriesBar();
+        renderFeaturedStrip();
+        renderMenu();
+        updateCartUI();
+        showToast('تم التبديل إلى: ' + getBranchInfo(branchKey).name);
+      }
+
+      els.btnBranch1.addEventListener('click', function () { switchBranch('b1'); });
+      els.btnBranch2.addEventListener('click', function () { switchBranch('b2'); });
+
+      els.topOrdersBtn.addEventListener('click', openCartModal);
+      els.cartFloatingBar.addEventListener('click', openCartModal);
+
+      els.quickWaBtn.addEventListener('click', function () {
+        var branch = getBranchInfo(state.branch);
+        var greeting = encodeURIComponent('أهلاً ' + (state.settings.restaurant_name || 'مطعم كش ملك') + ' (' + branch.name + ')، أود الاستفسار / الطلب.');
+        openWhatsAppUrl('https://wa.me/' + branch.whatsapp + '?text=' + greeting);
+      });
+
+      els.quickShareBtn.addEventListener('click', function () {
+        var shareData = {
+          title: state.settings.restaurant_name || 'مطعم كش ملك',
+          text: 'منيو وطلبات مطعم كش ملك — أصل الأكل العربي',
+          url: window.location.href
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href)
+            .then(function () { showToast('تم نسخ رابط المنيو للمشاركة'); })
+            .catch(function () { showToast('انسخ الرابط من المتصفح لمشاركته'); });
+        } else {
+          showToast('انسخ الرابط من شريط العنوان للمشاركة');
+        }
+      });
+
+      els.searchInput.addEventListener('input', function () {
+        state.search = els.searchInput.value;
+        renderMenu();
+      });
+
+      els.categoriesBar.addEventListener('click', function (e) {
+        var btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        state.selectedCategory = btn.getAttribute('data-cat');
+        renderCategoriesBar();
+        renderMenu();
+      });
+
+      els.featuredStripScroll.addEventListener('click', function (e) {
+        var addBtn = e.target.closest('.featured-h-add');
+        if (!addBtn) return;
+        var prodId = addBtn.getAttribute('data-id');
+        var product = state.products.find(function (p) { return p.id === prodId; });
+        if (!product) return;
+        var priceObj = product.prices[0];
+        addToCart(product, priceObj, 1);
+        triggerButtonAddedFeedback(addBtn, '+ أضف');
+        showToast('تمت إضافة ' + product.name + ' للسلة');
+      });
+
+      els.menuContainer.addEventListener('click', function (e) {
+        var sizeBtn = e.target.closest('.size-pill');
+        if (sizeBtn) {
+          var pid = sizeBtn.getAttribute('data-id');
+          var idx = parseInt(sizeBtn.getAttribute('data-idx'), 10);
+          state.selectedSizes[pid] = idx;
+          renderMenu();
+          return;
+        }
+
+        var addBtn = e.target.closest('.wide-add-btn');
+        if (addBtn) {
+          var prodId = addBtn.getAttribute('data-id');
+          var product = state.products.find(function (p) { return p.id === prodId; });
+          if (!product) return;
+          var selIdx = state.selectedSizes[prodId] || 0;
+          var priceObj = product.prices[selIdx] || product.prices[0];
+          addToCart(product, priceObj, 1);
+          triggerButtonAddedFeedback(addBtn, '+ أضف');
+          showToast('تمت إضافة ' + product.name + ' (' + priceObj.label + ') للسلة');
+        }
+      });
+
+      // Quick AI chips (both outside & inside modal)
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest('.ai-quick-chip');
+        if (!chip) return;
+        var prompt = chip.getAttribute('data-prompt');
+        if (prompt) openAiModal(prompt);
+      });
+
+      els.openAiTopBtn.addEventListener('click', function () { openAiModal(null); });
+      els.aiFabBtn.addEventListener('click', function () { openAiModal(null); });
+      els.closeAiModalBtn.addEventListener('click', function () {
+        els.aiModal.classList.add('hidden');
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
+      els.aiModal.addEventListener('click', function (e) {
+        if (e.target === els.aiModal) {
+          els.aiModal.classList.add('hidden');
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+      });
+
+      els.aiForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = els.aiInput.value.trim();
+        if (!text) return;
+        els.aiInput.value = '';
+        handleAiQuery(text);
+      });
+
+      // Cart Modal Events
+      els.closeCartModalBtn.addEventListener('click', function () {
+        els.cartModal.classList.add('hidden');
+      });
+
+      els.cartModal.addEventListener('click', function (e) {
+        if (e.target === els.cartModal) els.cartModal.classList.add('hidden');
+      });
+
+      els.cartItemsList.addEventListener('click', function (e) {
+        var inc = e.target.closest('.cart-inc');
+        if (inc) {
+          changeCartQty(inc.getAttribute('data-id'), inc.getAttribute('data-label'), 1);
+          return;
+        }
+        var dec = e.target.closest('.cart-dec');
+        if (dec) {
+          changeCartQty(dec.getAttribute('data-id'), dec.getAttribute('data-label'), -1);
+        }
+      });
+
+      els.orderTypeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          els.orderTypeBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.orderType = btn.getAttribute('data-otype');
+          var isDelivery = state.orderType === 'delivery';
+          els.custAddressWrap.classList.toggle('hidden', !isDelivery);
+          els.custAddress.required = isDelivery;
+          updateCartUI();
+        });
+      });
+
+      els.checkoutForm.addEventListener('submit', handleCheckoutSubmit);
+      els.thermalPrintBtn.addEventListener('click', printThermalReceipt);
+
+      // ==================== INITIALIZATION ====================
+      loadLocalState();
+      if (!state.hasCache && navigator.onLine !== false) {
+        state.isInitialLoading = true;
+      }
+      renderSettingsUI();
+      renderCategoriesBar();
+      renderFeaturedStrip();
+      renderMenu();
+      updateCartUI();
+      initInstallBanner();
+      syncFromServerInBackground();
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
