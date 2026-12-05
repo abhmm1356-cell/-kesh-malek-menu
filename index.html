@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="كش ملك">
-  <link rel="apple-touch-icon" sizes="180x180" href="storefront.jpg">
-  <link rel="icon" type="image/jpeg" href="storefront.jpg">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
 
   <style>
     :root {
@@ -22,13 +22,14 @@
       --primary-hover: #7E1417;
       --primary-soft: rgba(158, 27, 30, 0.2);
       --gold: #D4AF37;
+      --gold-bright: #F3D06B;
       --gold-hover: #E0BD4A;
       --gold-soft: rgba(212, 175, 55, 0.14);
-      --gold-border: rgba(212, 175, 55, 0.25);
+      --gold-border: rgba(212, 175, 55, 0.28);
       --bg: #0F0F0F;
       --card: #1A1A1A;
       --card-elevated: #222222;
-      --border: rgba(212, 175, 55, 0.25);
+      --border: rgba(212, 175, 55, 0.28);
       --text: #FFFFFF;
       --text-muted: #BDBDBD;
       --green: #16A34A;
@@ -161,9 +162,10 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(15, 15, 15, 0.96);
+      background: linear-gradient(135deg, #1A0507 0%, #4A0B0E 50%, #141414 100%);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--gold-border);
+      border-bottom: 2px solid #D4AF37;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.58);
     }
 
     .branch-topbar-inner {
@@ -179,12 +181,49 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       font-size: 12px;
       color: var(--text-muted);
     }
 
+    .branch-switcher-meta {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .branch-meta-sep {
+      color: rgba(212, 175, 55, 0.5);
+    }
+
     .branch-switcher-label strong {
-      color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .branch-map-btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 15, 15, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.1s;
+    }
+
+    .branch-map-btn-top:hover {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .branch-map-btn-top:active {
+      transform: scale(0.97);
     }
 
     .branch-buttons {
@@ -196,7 +235,7 @@
     .branch-btn {
       padding: 9px 10px;
       border-radius: var(--radius-sm);
-      background: var(--card);
+      background: rgba(20, 20, 20, 0.88);
       border: 1px solid var(--gold-border);
       color: var(--text-muted);
       text-align: right;
@@ -207,10 +246,10 @@
     }
 
     .branch-btn.active {
-      background: linear-gradient(135deg, var(--primary), #6D1114);
-      border-color: var(--gold);
+      background: linear-gradient(135deg, #7A1114 0%, #9E1B1E 50%, #C02428 100%);
+      border: 1px solid rgba(212, 175, 55, 0.75);
       color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(158, 27, 30, 0.45);
+      box-shadow: 0 4px 16px rgba(158, 27, 30, 0.5), inset 0 1px 0 rgba(243, 208, 107, 0.22);
     }
 
     .branch-btn-title {
@@ -218,7 +257,47 @@
       font-weight: 800;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .branch-status-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .branch-status-pill.open {
+      background: rgba(22, 163, 74, 0.18);
+      color: #4ADE80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .branch-status-pill.closed {
+      background: rgba(239, 68, 68, 0.18);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .branch-closed-banner {
+      max-width: 1160px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+    }
+
+    .branch-closed-alert {
+      background: rgba(158, 27, 30, 0.24);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #FECACA;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.5;
     }
 
     .branch-btn-meta {
@@ -241,8 +320,9 @@
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      border: 1px solid var(--gold-border);
-      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-bottom: 2px solid #D4AF37;
+      background: linear-gradient(160deg, #1A0507 0%, #3A080B 42%, #141414 100%);
       box-shadow: var(--shadow);
     }
 
@@ -264,7 +344,7 @@
     .hero-banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, #1A1A1A 4%, rgba(15, 15, 15, 0.55) 58%, rgba(158, 27, 30, 0.35) 100%);
+      background: linear-gradient(to top, #1A0507 4%, rgba(74, 11, 14, 0.55) 58%, rgba(15, 15, 15, 0.48) 100%);
     }
 
     .hero-content {
@@ -287,9 +367,9 @@
       height: 76px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2.5px solid var(--gold);
+      border: 2px solid #D4AF37;
       background: #0F0F0F;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.45), 0 6px 18px rgba(0, 0, 0, 0.75);
       flex-shrink: 0;
     }
 
@@ -298,7 +378,7 @@
       font-size: 22px;
       font-weight: 900;
       color: var(--text);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.55), 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
     .hero-titles p {
@@ -390,6 +470,32 @@
       background: #232323;
     }
 
+    .reorder-last-btn {
+      grid-column: 1 / -1;
+      height: 44px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.1));
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s, transform 0.12s;
+    }
+
+    .reorder-last-btn:hover {
+      background: var(--gold);
+      color: #0F0F0F;
+    }
+
+    .reorder-last-btn:active {
+      transform: scale(0.98);
+    }
+
     /* ==================== SEARCH & QUICK AI CHIPS ==================== */
     .menu-controls {
       max-width: 1160px;
@@ -474,7 +580,7 @@
     /* ==================== STICKY CATEGORIES BAR ==================== */
     .categories-sticky {
       position: sticky;
-      top: 98px;
+      top: var(--topbar-h, 108px);
       z-index: 45;
       background: rgba(15, 15, 15, 0.96);
       backdrop-filter: blur(8px);
@@ -536,6 +642,10 @@
       font-size: 17px;
       font-weight: 900;
       color: var(--gold);
+      background: linear-gradient(135deg, #D4AF37 0%, #F3D06B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -592,6 +702,24 @@
       flex-shrink: 0;
     }
 
+    .featured-circle-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, rgba(212, 175, 55, 0.16), #121212 75%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .featured-circle-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
     .featured-h-meta {
       flex: 1;
       min-width: 0;
@@ -625,21 +753,28 @@
       font-size: 16px;
       font-weight: 900;
       color: var(--gold);
+      background: linear-gradient(135deg, #D4AF37 0%, #F3D06B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .featured-h-add {
-      background: var(--gold);
-      color: #0F0F0F;
+      background: linear-gradient(135deg, #7A1114 0%, #9E1B1E 50%, #C02428 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.55);
       font-weight: 900;
       font-size: 13px;
       padding: 7px 14px;
       border-radius: 9px;
-      transition: background-color 0.2s, color 0.2s, transform 0.1s;
+      box-shadow: 0 3px 10px rgba(158, 27, 30, 0.35), inset 0 1px 0 rgba(243, 208, 107, 0.18);
+      transition: background 0.2s, color 0.2s, transform 0.1s;
     }
 
     .featured-h-add.added-state {
       background: var(--green) !important;
       color: #FFFFFF !important;
+      border-color: rgba(74, 222, 128, 0.6) !important;
     }
 
     /* ==================== SHIMMER SKELETON LOADING ==================== */
@@ -698,10 +833,82 @@
 
     .skel-line.short { width: 55%; }
     .skel-line.med { width: 80%; }
+
+    .cat-pill-skel {
+      flex-shrink: 0;
+      height: 36px;
+      width: 88px;
+      border-radius: 999px;
+      background: #242424;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cat-pill-skel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      animation: goldShimmer 1.3s infinite;
+    }
     .skel-btn {
       height: 40px;
       border-radius: 10px;
       background: #262626;
+    }
+
+    .menu-loading-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(26, 26, 26, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: var(--radius-sm);
+      color: var(--gold-bright);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .gold-spinner {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(212, 175, 55, 0.22);
+      border-top-color: #D4AF37;
+      border-right-color: #F3D06B;
+      animation: menuSpin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes menuSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .featured-skel-card {
+      flex-shrink: 0;
+      width: 280px;
+      height: 142px;
+      background: linear-gradient(145deg, #211D13, var(--card));
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-skel-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.09), transparent);
+      animation: goldShimmer 1.3s infinite;
     }
 
     /* ==================== MENU GRID & MAIN CARDS ==================== */
@@ -725,6 +932,10 @@
       font-size: 18px;
       font-weight: 900;
       color: var(--gold);
+      background: linear-gradient(135deg, #D4AF37 0%, #F3D06B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .section-heading span {
@@ -768,6 +979,24 @@
       background: #0F0F0F;
       border: 2px solid var(--gold);
       flex-shrink: 0;
+    }
+
+    .product-img-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(212, 175, 55, 0.16), #121212 75%);
+      border: 2px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .product-img-icon svg {
+      width: 38px;
+      height: 38px;
     }
 
     .product-details {
@@ -856,6 +1085,10 @@
       font-size: 19px;
       font-weight: 900;
       color: var(--gold);
+      background: linear-gradient(135deg, #D4AF37 0%, #F3D06B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .active-price-lbl {
@@ -865,13 +1098,15 @@
 
     .wide-add-btn {
       width: 100%;
-      background: var(--gold);
-      color: #0F0F0F;
+      background: linear-gradient(135deg, #7A1114 0%, #9E1B1E 50%, #C02428 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.55);
       padding: 11px 16px;
       border-radius: var(--radius-sm);
       font-size: 15px;
       font-weight: 900;
-      transition: background-color 0.2s, color 0.2s, transform 0.1s;
+      box-shadow: 0 4px 14px rgba(158, 27, 30, 0.35), inset 0 1px 0 rgba(243, 208, 107, 0.18);
+      transition: background 0.2s, color 0.2s, transform 0.1s;
     }
 
     .wide-add-btn:active {
@@ -881,6 +1116,7 @@
     .wide-add-btn.added-state {
       background: var(--green) !important;
       color: #FFFFFF !important;
+      border-color: rgba(74, 222, 128, 0.6) !important;
     }
 
     .qty-control {
@@ -936,6 +1172,10 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--gold);
+      background: linear-gradient(135deg, #D4AF37 0%, #F3D06B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .phones-grid {
@@ -969,12 +1209,20 @@
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-sm);
       padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .branch-footer-box h4 {
-      margin: 0 0 4px;
+      margin: 0;
       font-size: 14px;
+      font-weight: 900;
       color: var(--gold);
+      background: linear-gradient(135deg, #D4AF37 0%, #F3D06B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .branch-footer-box p {
@@ -983,29 +1231,36 @@
       color: var(--text-muted);
     }
 
-    .copyright-line {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-top: 1px solid var(--gold-border);
-      padding-top: 10px;
-    }
-
-    .admin-lock-link {
+    .branch-map-btn-footer {
+      margin-top: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: #121212;
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
-      font-size: 15px;
-      flex-shrink: 0;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(122, 17, 20, 0.45), rgba(26, 26, 26, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 800;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    .branch-map-btn-footer:hover {
+      border-color: var(--gold-bright);
+    }
+
+    .branch-map-btn-footer:active {
+      transform: scale(0.98);
+    }
+
+    .copyright-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid var(--gold-border);
+      padding-top: 10px;
     }
 
     /* ==================== FLOATING AI FAB & BOTTOM CART BAR ==================== */
@@ -1017,14 +1272,24 @@
       background: linear-gradient(135deg, var(--gold), #B68F20);
       color: #0F0F0F;
       border-radius: 999px;
-      padding: 11px 16px;
+      padding: 8px 14px 8px 10px;
       font-size: 14px;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       box-shadow: 0 8px 24px rgba(212, 175, 55, 0.45);
       border: 2px solid #0F0F0F;
+    }
+
+    .ai-fab-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #0F0F0F;
+      background: #0F0F0F;
+      flex-shrink: 0;
     }
 
     .ai-fab.no-cart {
@@ -1132,6 +1397,24 @@
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid var(--gold);
+    }
+
+    .modal-title-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, rgba(212, 175, 55, 0.18), #121212 78%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .modal-title-icon svg {
+      width: 21px;
+      height: 21px;
     }
 
     .modal-title {
@@ -1285,8 +1568,9 @@
 
     .whatsapp-btn {
       width: 100%;
-      background: var(--gold);
-      color: #0F0F0F;
+      background: linear-gradient(135deg, #7A1114 0%, #9E1B1E 50%, #C02428 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.58);
       padding: 13px 18px;
       border-radius: var(--radius-sm);
       font-size: 16px;
@@ -1295,6 +1579,99 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      box-shadow: 0 5px 16px rgba(158, 27, 30, 0.4), inset 0 1px 0 rgba(243, 208, 107, 0.2);
+      transition: opacity 0.2s;
+    }
+
+    .whatsapp-btn:disabled {
+      background: #3A2020;
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .gps-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .gps-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .gps-status-wrap {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(22, 163, 74, 0.15);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4ADE80;
+    }
+
+    .gps-preview-link {
+      color: var(--gold);
+      text-decoration: underline;
+      font-weight: 800;
+    }
+
+    .promo-box {
+      background: #141414;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .promo-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .promo-apply-btn {
+      flex-shrink: 0;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--gold);
+      color: #0F0F0F;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .promo-feedback {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .promo-feedback.ok { color: #4ADE80; }
+    .promo-feedback.err { color: #FCA5A5; }
+
+    .summary-row.discount {
+      color: #4ADE80;
+      font-weight: 800;
     }
 
     .thermal-print-btn {
@@ -1310,6 +1687,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+    }
+
+    .thermal-print-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     /* ==================== AI ASSISTANT CHAT UI ==================== */
@@ -1490,7 +1872,7 @@
         grid-template-columns: 1fr;
       }
       .categories-sticky {
-        top: 96px;
+        top: var(--topbar-h, 106px);
       }
       .quick-topbar-actions {
         grid-template-columns: 1fr auto auto auto;
@@ -1508,34 +1890,48 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- ==================== STICKY DUAL-BRANCH SWITCHER ==================== -->
-  <header class="branch-topbar">
+  <header id="branchTopbar" class="branch-topbar">
     <div class="branch-topbar-inner">
       <div class="branch-switcher-label">
-        <span>اختر فرعك للطلب وتحديد التوافر:</span>
-        <strong id="activeBranchDeliveryLabel">التوصيل: 25 ج.م</strong>
+        <div class="branch-switcher-meta">
+          <span>الفرع: <strong id="activeBranchTopName">فرع مول الرويء (الفرع الأول)</strong></span>
+          <span class="branch-meta-sep">•</span>
+          <strong id="activeBranchDeliveryLabel">التوصيل: 25 ج.م</strong>
+        </div>
+        <a id="activeBranchMapLink" class="branch-map-btn-top" href="https://www.google.com/maps/search/?api=1&query=مول+الرويء+العاشر+من+رمضان" target="_blank" rel="noopener noreferrer">📍 موقع الفرع على الخريطة</a>
       </div>
       <div class="branch-buttons">
         <button id="btnBranch1" type="button" class="branch-btn active" data-branch="b1">
-          <span class="branch-btn-title">★ <span id="b1TitleText">فرع مول الرويء (الفرع الأول)</span></span>
+          <span class="branch-btn-title">
+            <span>★ <span id="b1TitleText">فرع مول الرويء (الفرع الأول)</span></span>
+            <span id="b1StatusBadge" class="branch-status-pill open">● مفتوح</span>
+          </span>
           <span class="branch-btn-meta" id="b1AddrText">العاشر من رمضان - مول الرويء - أمام البوابة الرئيسية لمركز شباب العاشر</span>
         </button>
         <button id="btnBranch2" type="button" class="branch-btn" data-branch="b2">
-          <span class="branch-btn-title"><span id="b2TitleText">فرع نادي الصفوة (الفرع الثاني)</span></span>
+          <span class="branch-btn-title">
+            <span id="b2TitleText">فرع نادي الصفوة (الفرع الثاني)</span>
+            <span id="b2StatusBadge" class="branch-status-pill open">● مفتوح</span>
+          </span>
           <span class="branch-btn-meta" id="b2AddrText">نادي الصفوة بوابة رقم 1 - مدينة العاشر من رمضان</span>
         </button>
       </div>
     </div>
   </header>
 
+  <div id="branchClosedMenuAlert" class="branch-closed-banner hidden">
+    <div class="branch-closed-alert" id="branchClosedMenuText"></div>
+  </div>
+
   <!-- ==================== SMART INSTALL PWA BANNER ==================== -->
   <div id="installBanner" class="install-banner hidden">
     <div class="install-banner-inner">
       <div class="install-banner-left">
         <img
-          src="storefront.jpg"
+          src="./icon.png"
           alt="تثبيت كش ملك"
           class="install-banner-icon"
-          onerror="this.onerror=null;this.src='storefront.jpg';"
+          onerror="this.onerror=null;this.src='./storefront.jpg';"
         >
         <div id="installBannerText" class="install-banner-text"></div>
       </div>
@@ -1563,10 +1959,10 @@
       <div class="hero-content">
         <div class="hero-brand-row">
           <img
-            src="storefront.jpg"
+            src="./icon.png"
             alt="شعار مطعم كش ملك"
             class="hero-avatar"
-            onerror="this.onerror=null;this.src='storefront.jpg';"
+            onerror="this.onerror=null;this.src='./storefront.jpg';"
           >
           <div class="hero-titles">
             <h1 id="restaurantNameEl">مطعم كش ملك</h1>
@@ -1602,6 +1998,9 @@
     <button id="quickShareBtn" type="button" class="quick-sq-btn" title="مشاركة المنيو">
       <span>🔗</span>
       <span>مشاركة</span>
+    </button>
+    <button id="reorderLastBtn" type="button" class="reorder-last-btn hidden">
+      🔄 إعادة آخر طلب
     </button>
   </section>
 
@@ -1643,7 +2042,20 @@
 
   <!-- ==================== MENU CONTENT & FOOTER ==================== -->
   <main class="menu-main">
-    <div id="menuContainer"></div>
+    <div id="menuContainer">
+      <div class="menu-loading-banner" role="status" aria-live="polite">
+        <span class="gold-spinner" aria-hidden="true"></span>
+        <span>جاري تحميل المنيو والأصناف...</span>
+      </div>
+      <div class="products-grid" aria-hidden="true">
+        <div class="skeleton-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line short"></div><div class="skel-line med"></div><div class="skel-line"></div></div></div><div class="skel-btn"></div></div>
+        <div class="skeleton-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line short"></div><div class="skel-line med"></div><div class="skel-line"></div></div></div><div class="skel-btn"></div></div>
+        <div class="skeleton-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line short"></div><div class="skel-line med"></div><div class="skel-line"></div></div></div><div class="skel-btn"></div></div>
+        <div class="skeleton-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line short"></div><div class="skel-line med"></div><div class="skel-line"></div></div></div><div class="skel-btn"></div></div>
+        <div class="skeleton-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line short"></div><div class="skel-line med"></div><div class="skel-line"></div></div></div><div class="skel-btn"></div></div>
+        <div class="skeleton-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-lines"><div class="skel-line short"></div><div class="skel-line med"></div><div class="skel-line"></div></div></div><div class="skel-btn"></div></div>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <h3 class="footer-title">تواصل معنا مباشرة — فروع مطعم كش ملك</h3>
@@ -1652,22 +2064,24 @@
         <div class="branch-footer-box">
           <h4 id="footerB1Name">فرع مول الرويء (الفرع الأول)</h4>
           <p id="footerB1Addr">العاشر من رمضان - مول الرويء - أمام البوابة الرئيسية لمركز شباب العاشر</p>
+          <a id="footerB1MapLink" class="branch-map-btn-footer" href="https://www.google.com/maps/search/?api=1&query=مول+الرويء+العاشر+من+رمضان" target="_blank" rel="noopener noreferrer">📍 موقع الفرع على الخريطة</a>
         </div>
         <div class="branch-footer-box">
           <h4 id="footerB2Name">فرع نادي الصفوة (الفرع الثاني)</h4>
           <p id="footerB2Addr">نادي الصفوة بوابة رقم 1 - مدينة العاشر من رمضان</p>
+          <a id="footerB2MapLink" class="branch-map-btn-footer" href="https://www.google.com/maps/search/?api=1&query=نادي+الصفوة+بوابة+1+العاشر+من+رمضان" target="_blank" rel="noopener noreferrer">📍 موقع الفرع على الخريطة</a>
         </div>
       </div>
       <div class="copyright-line">
         <span>مطعم كش ملك — أصل الأكل العربي | شركة سفنكس للمشروعات الغذائية</span>
-        <a href="./admin.html" class="admin-lock-link" title="لوحة الإدارة" aria-label="دخول الإدارة">🔒</a>
       </div>
     </footer>
   </main>
 
   <!-- ==================== FLOATING AI ASSISTANT BUTTON ==================== -->
   <button id="aiFabBtn" type="button" class="ai-fab no-cart">
-    👨‍🍳 اسأل الشيف
+    <img src="./icon.png" alt="شيف كش ملك" class="ai-fab-avatar" onerror="this.onerror=null;this.src='./storefront.jpg';">
+    <span>اسأل الشيف</span>
   </button>
 
   <!-- ==================== FLOATING BOTTOM CART BAR ==================== -->
@@ -1684,7 +2098,13 @@
     <div class="modal-box">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <img src="storefront.jpg" alt="شيف كش ملك" onerror="this.onerror=null;this.src='storefront.jpg';">
+          <span class="modal-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 14v5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5"/>
+              <path d="M6 14a4 4 0 0 1-1.5-7.7A4.5 4.5 0 0 1 12 4a4.5 4.5 0 0 1 7.5 2.3A4 4 0 0 1 18 14Z"/>
+              <line x1="9" y1="17" x2="15" y2="17"/>
+            </svg>
+          </span>
           <div>
             <h3 id="aiModalTitle" class="modal-title">شيف كش ملك الذكي</h3>
             <p class="modal-subtitle" id="aiBranchStatus">مساعدك الرياضي — حسابات دقيقة بالمليم</p>
@@ -1725,7 +2145,13 @@
     <div class="modal-box">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <img src="storefront.jpg" alt="سلة كش ملك" onerror="this.onerror=null;this.src='storefront.jpg';">
+          <span class="modal-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 7h12l1 13H5L6 7Z"/>
+              <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+              <path d="M9.5 11.5h5"/>
+            </svg>
+          </span>
           <div>
             <h3 id="cartModalTitle" class="modal-title">سلة الطلبات</h3>
             <p class="modal-subtitle" id="cartBranchSubtitle">الطلب موجه إلى: فرع مول الرويء</p>
@@ -1735,6 +2161,8 @@
       </div>
 
       <div class="modal-body">
+        <div id="branchClosedCartAlert" class="branch-closed-alert hidden"></div>
+
         <div id="cartItemsList" class="cart-items-list"></div>
 
         <div>
@@ -1759,7 +2187,14 @@
 
           <div id="custAddressWrap" class="field-group">
             <label for="custAddress" class="field-label">العنوان بالتفصيل (مطلوب للتوصيل) *</label>
-            <input id="custAddress" type="text" class="input" placeholder="الحي، المجاورة، رقم العمارة والشقة">
+            <textarea id="custAddress" rows="2" class="textarea" placeholder="اكتب عنوانك بالتفصيل براحتك (الحي / المجاورة / رقم العمارة / الشقة / علامة مميزة)..."></textarea>
+            <button id="getGpsBtn" type="button" class="gps-btn">
+              📍 تحديد موقعي الحالي على الخريطة (GPS)
+            </button>
+            <div id="gpsStatusWrap" class="gps-status-wrap hidden">
+              <span>✓ تم تحديد موقعك بدقة</span>
+              <a id="gpsPreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="gps-preview-link">معاينة على الخريطة</a>
+            </div>
           </div>
 
           <div class="field-group">
@@ -1767,26 +2202,39 @@
             <textarea id="custNotes" class="textarea" placeholder="مثال: بدون شطة، زيادة طحينة..."></textarea>
           </div>
 
+          <div class="promo-box">
+            <label for="promoCodeInput" class="field-label">هل لديك كود خصم؟</label>
+            <div class="promo-input-row">
+              <input id="promoCodeInput" type="text" dir="ltr" class="input" placeholder="أدخل كود الخصم (مثال: KING10)">
+              <button id="applyPromoBtn" type="button" class="promo-apply-btn">تطبيق</button>
+            </div>
+            <div id="promoFeedback" class="promo-feedback hidden"></div>
+          </div>
+
           <div class="summary-box" style="margin-bottom: 12px;">
             <div class="summary-row">
               <span>المجموع الفرعي:</span>
               <span id="summarySubtotal">0 ج.م</span>
             </div>
+            <div id="summaryDiscountRow" class="summary-row discount hidden">
+              <span>الخصم (كود <span id="summaryPromoLabel"></span>):</span>
+              <span id="summaryDiscount">-0 ج.م</span>
+            </div>
             <div class="summary-row">
               <span>رسوم التوصيل:</span>
-              <span id="summaryDelivery">25 ج.م</span>
+              <span id="summaryDelivery">0 ج.م</span>
             </div>
             <div class="summary-row total">
               <span>الإجمالي النهائي المطلوب:</span>
-              <span id="summaryGrandTotal">25 ج.م</span>
+              <span id="summaryGrandTotal">0 ج.م</span>
             </div>
           </div>
 
           <div class="checkout-actions-col">
-            <button type="submit" class="whatsapp-btn">
+            <button id="checkoutSubmitBtn" type="submit" class="whatsapp-btn" disabled>
               إرسال الطلب عبر واتساب الفرع
             </button>
-            <button id="thermalPrintBtn" type="button" class="thermal-print-btn">
+            <button id="thermalPrintBtn" type="button" class="thermal-print-btn" disabled>
               🖨️ طباعة فاتورة حرارية (80mm / 58mm)
             </button>
           </div>
@@ -1818,7 +2266,10 @@
         BRANCH: 'km_client_branch',
         CART: 'km_client_cart',
         CACHE: 'km_client_cache',
-        CUSTOMER: 'km_client_customer'
+        MENU_CACHE: 'km_menu_cache',
+        SETTINGS_CACHE: 'km_settings_cache',
+        CUSTOMER: 'km_client_customer',
+        LAST_ORDER: 'km_client_last_order'
       };
 
       var CATEGORY_ORDER = [
@@ -1843,43 +2294,53 @@
         branch1_name: 'فرع مول الرويء (الفرع الأول)',
         branch1_address: 'العاشر من رمضان - مول الرويء - أمام البوابة الرئيسية لمركز شباب العاشر',
         branch1_whatsapp: '201200044129',
+        branch1_map_url: 'https://www.google.com/maps/search/?api=1&query=مول+الرويء+العاشر+من+رمضان',
+        branch1_open: 'true',
         branch2_name: 'فرع نادي الصفوة (الفرع الثاني)',
         branch2_address: 'نادي الصفوة بوابة رقم 1 - مدينة العاشر من رمضان',
         branch2_whatsapp: '201094886661',
+        branch2_map_url: 'https://www.google.com/maps/search/?api=1&query=نادي+الصفوة+بوابة+1+العاشر+من+رمضان',
+        branch2_open: 'true',
         phones: '01200044129 - 01094886661 - 01279533505',
+        branch1_delivery_fee: '25',
+        branch2_delivery_fee: '25',
         delivery_fee_b1: '25',
         delivery_fee_b2: '25',
+        delivery_fee_mode: 'fixed',
+        free_delivery_min: '0',
+        promo_code: '',
+        promo_discount: '0',
         hall_note: 'الصالة بدون رسوم خدمة + كيدز إيريا مجاناً',
         banner_image: 'storefront.jpg',
         announcement: 'أهلاً بكم في مطعم كش ملك — اختر فرعك (مول الرويء أو نادي الصفوة) واطلب الآن'
       };
 
       var FALLBACK_MENU = [
-        { id: 'km_001', category: 'وجبات عائلية', name: 'العرض الذهبي', description: 'فرخة مشوية عالفحم - بسمتي - 4 صوابع كفتة - خبز - طحينة', prices: [{ label: 'وجبة', price: 460 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 4 },
-        { id: 'km_004', category: 'وجبات عائلية', name: 'وجبة ميكسات', description: 'نص كيلو كفتة مشوية - ربع كيلو كباب فليتو - ربع كيلو شيش - بسمتي - خبز - طحينة', prices: [{ label: 'وجبة', price: 640 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 5 },
-        { id: 'km_009', category: 'وجبات عائلية', name: 'الوجبة الذكية', description: 'نص كيلو كباب وكفتة - فرخة مشوية ع الفحم - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 750 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 5 },
-        { id: 'km_013', category: 'الباستا', name: 'مكرونة بالبشاميل', description: '', prices: [{ label: 'صغير', price: 85 }, { label: 'وسط', price: 140 }, { label: 'كبير', price: 200 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_015', category: 'الباستا', name: 'مكرونة نجرسكو', description: 'مكرونة شريط مع البشاميل - فراخ - مشروم - ميكسيكان', prices: [{ label: 'صغير', price: 130 }, { label: 'وسط', price: 180 }, { label: 'كبير', price: 240 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_023', category: 'المطبخ', name: 'ارز بسمتي', description: '', prices: [{ label: 'صغير', price: 40 }, { label: 'وسط', price: 65 }, { label: 'كبير', price: 130 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_026', category: 'المطبخ', name: 'فتة باللحم البلدي', description: '200 جرام من اللحم البلدي', prices: [{ label: 'طبق', price: 320 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_033', category: 'وجبات فردية', name: 'وجبة الفراخ', description: 'ربع فرخة ع الفحم - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 120 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_035', category: 'وجبات فردية', name: 'ميكس جريل', description: 'ربع فرخة ع الفحم - 2 صوابع كفتة - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 140 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
-        { id: 'km_048', category: 'وجبات فردية', name: 'ميكس كينج', description: 'نص فرخة - 3 صوابع كفتة - 3 شيش - 2 قطع كباب - بسمتي - 2 ورق عنب - 1 كبيبة - 1 سمبوسك - سلطة - خبز', prices: [{ label: 'وجبة', price: 405 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 2 },
-        { id: 'km_051', category: 'وجبات فردية', name: 'وجبة خان الخليلي', description: 'ريشة ضاني + 2 طرب ضاني + 2 كفتة + 4 سجق بلدي + ارز بالمكسرات + 2 خبز + سلطة خضراء + طحينة + وسكي حلال', prices: [{ label: 'وجبة', price: 405 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 2 },
-        { id: 'km_052', category: 'البروست', name: 'وجبة سمارت بوكس', description: '2 قطعة دجاج - باكيت بطاطس - أرز - كايزر - كلوسلو', prices: [{ label: 'وجبة', price: 140 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_062', category: 'السلطات والشوربة', name: 'طحينة', description: '', prices: [{ label: 'طبق', price: 20 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_076', category: 'المقبلات', name: 'ورق عنب نصف كيلو', description: '', prices: [{ label: 'نصف كيلو', price: 100 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_080', category: 'المشويات', name: 'كباب ضاني', description: '', prices: [{ label: 'ربع كيلو', price: 320 }, { label: 'نص كيلو', price: 600 }, { label: 'كيلو', price: 1200 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
-        { id: 'km_082', category: 'المشويات', name: 'ريش ضاني', description: '', prices: [{ label: 'ربع كيلو', price: 300 }, { label: 'نص كيلو', price: 600 }, { label: 'كيلو', price: 1200 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
-        { id: 'km_084', category: 'المشويات', name: 'كفتة كاندوز', description: '', prices: [{ label: 'ربع كيلو', price: 170 }, { label: 'نص كيلو', price: 335 }, { label: 'كيلو', price: 670 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_095', category: 'ركن الكبسة', name: 'كبسة اللحمة البلدي', description: '300 جرام لحمة بلدي 100% - ارز كبسة بالمكسرات - شوربة - دقوس - سلطة خضراء - 2 عيش', prices: [{ label: 'وجبة', price: 365 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
-        { id: 'km_098', category: 'البيتزا', name: 'بيتزا ميكس فراخ', description: 'فاهيتا - كرسبي - زنجر - شيش', prices: [{ label: 'صغير', price: 155 }, { label: 'وسط', price: 235 }, { label: 'كبير', price: 370 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 },
-        { id: 'km_113', category: 'الصواني', name: 'صينية العنتيل', description: 'ربع فرخة مشوية - ربع كيلو كفتة - 3 قطع محشي - 3 قطع ممبار - 300 جرام بسمتي - طحينة - عيش', prices: [{ label: 'صينية', price: 350 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 2 },
-        { id: 'km_118', category: 'الصواني', name: 'صينية 7 راكب', description: '2 ربع فراخ مشوية ع الفحم + 7 صوابع كفتة + 7 قطع كرسبي + 7 قطع سمبوسة + 7 صوابع كرنب + 7 صوابع ورق عنب + 7 عيش + 2 وسكي حلال + 7 طحينة + ارز بسمتي', prices: [{ label: 'صينية', price: 1070 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 7 },
-        { id: 'km_120', category: 'الصواني', name: 'صينية ام العروسة', description: 'بطة 3 كيلو الا ربع قبل التسوية - 4 فرد حمام - نص كيلو كفتة - نص كيلو ممبار - نص كيلو محشي - بسمتي - طاجن ملوخية - طحينة - عيش', prices: [{ label: 'صينية', price: 1990 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 10 },
-        { id: 'km_125', category: 'السندوتشات والبرجر', name: 'سندوتش كفتة مشوية', description: 'كفتة مشوية عالفحم - طحينة - خضرة', prices: [{ label: 'وسط', price: 70 }, { label: 'كبير', price: 90 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: false, serves: 1 },
-        { id: 'km_140', category: 'الطواجن والحواوشي', name: 'طاجن سبيشيال كش ملك', description: 'نص كيلو لحم عجالي مع اختيار نوع الخضار مع ارز بالشعرية ولتر بيبسي وباذنجان مخلل وعيش وفارغ الطاجن هدية من كش ملك', prices: [{ label: 'طاجن', price: 540 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 3 },
-        { id: 'km_141', category: 'الطواجن والحواوشي', name: 'حواوشي كش ملك', description: '', prices: [{ label: 'رغيف', price: 160 }], image: 'storefront.jpg', available_b1: true, available_b2: true, featured: true, serves: 1 }
+        { id: 'km_001', category: 'وجبات عائلية', name: 'العرض الذهبي', description: 'فرخة مشوية عالفحم - بسمتي - 4 صوابع كفتة - خبز - طحينة', prices: [{ label: 'وجبة', price: 460 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 4 },
+        { id: 'km_004', category: 'وجبات عائلية', name: 'وجبة ميكسات', description: 'نص كيلو كفتة مشوية - ربع كيلو كباب فليتو - ربع كيلو شيش - بسمتي - خبز - طحينة', prices: [{ label: 'وجبة', price: 640 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 5 },
+        { id: 'km_009', category: 'وجبات عائلية', name: 'الوجبة الذكية', description: 'نص كيلو كباب وكفتة - فرخة مشوية ع الفحم - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 750 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 5 },
+        { id: 'km_013', category: 'الباستا', name: 'مكرونة بالبشاميل', description: '', prices: [{ label: 'صغير', price: 85 }, { label: 'وسط', price: 140 }, { label: 'كبير', price: 200 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_015', category: 'الباستا', name: 'مكرونة نجرسكو', description: 'مكرونة شريط مع البشاميل - فراخ - مشروم - ميكسيكان', prices: [{ label: 'صغير', price: 130 }, { label: 'وسط', price: 180 }, { label: 'كبير', price: 240 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_023', category: 'المطبخ', name: 'ارز بسمتي', description: '', prices: [{ label: 'صغير', price: 40 }, { label: 'وسط', price: 65 }, { label: 'كبير', price: 130 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_026', category: 'المطبخ', name: 'فتة باللحم البلدي', description: '200 جرام من اللحم البلدي', prices: [{ label: 'طبق', price: 320 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_033', category: 'وجبات فردية', name: 'وجبة الفراخ', description: 'ربع فرخة ع الفحم - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 120 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_035', category: 'وجبات فردية', name: 'ميكس جريل', description: 'ربع فرخة ع الفحم - 2 صوابع كفتة - بسمتي - طحينة - خبز', prices: [{ label: 'وجبة', price: 140 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_048', category: 'وجبات فردية', name: 'ميكس كينج', description: 'نص فرخة - 3 صوابع كفتة - 3 شيش - 2 قطع كباب - بسمتي - 2 ورق عنب - 1 كبيبة - 1 سمبوسك - سلطة - خبز', prices: [{ label: 'وجبة', price: 405 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 2 },
+        { id: 'km_051', category: 'وجبات فردية', name: 'وجبة خان الخليلي', description: 'ريشة ضاني + 2 طرب ضاني + 2 كفتة + 4 سجق بلدي + ارز بالمكسرات + 2 خبز + سلطة خضراء + طحينة + وسكي حلال', prices: [{ label: 'وجبة', price: 405 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 2 },
+        { id: 'km_052', category: 'البروست', name: 'وجبة سمارت بوكس', description: '2 قطعة دجاج - باكيت بطاطس - أرز - كايزر - كلوسلو', prices: [{ label: 'وجبة', price: 140 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_062', category: 'السلطات والشوربة', name: 'طحينة', description: '', prices: [{ label: 'طبق', price: 20 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_076', category: 'المقبلات', name: 'ورق عنب نصف كيلو', description: '', prices: [{ label: 'نصف كيلو', price: 100 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_080', category: 'المشويات', name: 'كباب ضاني', description: '', prices: [{ label: 'ربع كيلو', price: 320 }, { label: 'نص كيلو', price: 600 }, { label: 'كيلو', price: 1200 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_082', category: 'المشويات', name: 'ريش ضاني', description: '', prices: [{ label: 'ربع كيلو', price: 300 }, { label: 'نص كيلو', price: 600 }, { label: 'كيلو', price: 1200 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_084', category: 'المشويات', name: 'كفتة كاندوز', description: '', prices: [{ label: 'ربع كيلو', price: 170 }, { label: 'نص كيلو', price: 335 }, { label: 'كيلو', price: 670 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_095', category: 'ركن الكبسة', name: 'كبسة اللحمة البلدي', description: '300 جرام لحمة بلدي 100% - ارز كبسة بالمكسرات - شوربة - دقوس - سلطة خضراء - 2 عيش', prices: [{ label: 'وجبة', price: 365 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_098', category: 'البيتزا', name: 'بيتزا ميكس فراخ', description: 'فاهيتا - كرسبي - زنجر - شيش', prices: [{ label: 'صغير', price: 155 }, { label: 'وسط', price: 235 }, { label: 'كبير', price: 370 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 1 },
+        { id: 'km_113', category: 'الصواني', name: 'صينية العنتيل', description: 'ربع فرخة مشوية - ربع كيلو كفتة - 3 قطع محشي - 3 قطع ممبار - 300 جرام بسمتي - طحينة - عيش', prices: [{ label: 'صينية', price: 350 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 2 },
+        { id: 'km_118', category: 'الصواني', name: 'صينية 7 راكب', description: '2 ربع فراخ مشوية ع الفحم + 7 صوابع كفتة + 7 قطع كرسبي + 7 قطع سمبوسة + 7 صوابع كرنب + 7 صوابع ورق عنب + 7 عيش + 2 وسكي حلال + 7 طحينة + ارز بسمتي', prices: [{ label: 'صينية', price: 1070 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 7 },
+        { id: 'km_120', category: 'الصواني', name: 'صينية ام العروسة', description: 'بطة 3 كيلو الا ربع قبل التسوية - 4 فرد حمام - نص كيلو كفتة - نص كيلو ممبار - نص كيلو محشي - بسمتي - طاجن ملوخية - طحينة - عيش', prices: [{ label: 'صينية', price: 1990 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 10 },
+        { id: 'km_125', category: 'السندوتشات والبرجر', name: 'سندوتش كفتة مشوية', description: 'كفتة مشوية عالفحم - طحينة - خضرة', prices: [{ label: 'وسط', price: 70 }, { label: 'كبير', price: 90 }], image: '', available_b1: true, available_b2: true, featured: false, serves: 1 },
+        { id: 'km_140', category: 'الطواجن والحواوشي', name: 'طاجن سبيشيال كش ملك', description: 'نص كيلو لحم عجالي مع اختيار نوع الخضار مع ارز بالشعرية ولتر بيبسي وباذنجان مخلل وعيش وفارغ الطاجن هدية من كش ملك', prices: [{ label: 'طاجن', price: 540 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 3 },
+        { id: 'km_141', category: 'الطواجن والحواوشي', name: 'حواوشي كش ملك', description: '', prices: [{ label: 'رغيف', price: 160 }], image: '', available_b1: true, available_b2: true, featured: true, serves: 1 }
       ];
 
       // ==================== SAFE PARSERS & SANITIZERS ====================
@@ -1930,13 +2391,15 @@
         if (!raw || typeof raw !== 'object') return null;
         var name = String(raw.name || '').trim();
         if (!name) return null;
+        var rawImg = String(raw.image || '').trim();
+        var isDefaultPlaceholder = !rawImg || rawImg === 'storefront.jpg' || rawImg === './storefront.jpg';
         return {
           id: String(raw.id || ('km_auto_' + idx)).trim(),
           category: String(raw.category || 'أصناف أخرى').trim() || 'أصناف أخرى',
           name: name,
           description: String(raw.description || '').trim(),
           prices: sanitizePrices(raw.prices),
-          image: String(raw.image || 'storefront.jpg').trim() || 'storefront.jpg',
+          image: isDefaultPlaceholder ? '' : rawImg,
           available_b1: safeBool(raw.available_b1, true),
           available_b2: safeBool(raw.available_b2, true),
           featured: safeBool(raw.featured, false),
@@ -1965,6 +2428,8 @@
         selectedSizes: {},
         cart: [],
         orderType: 'delivery',
+        gps: { lat: null, lng: null, url: '' },
+        appliedPromoCode: '',
         speechUnlocked: false,
         aiGreeted: false,
         deferredInstallPrompt: null
@@ -1977,13 +2442,20 @@
         installBannerText: document.getElementById('installBannerText'),
         installActionBtn: document.getElementById('installActionBtn'),
         installCloseBtn: document.getElementById('installCloseBtn'),
+        branchTopbar: document.getElementById('branchTopbar'),
         btnBranch1: document.getElementById('btnBranch1'),
         btnBranch2: document.getElementById('btnBranch2'),
         b1TitleText: document.getElementById('b1TitleText'),
         b1AddrText: document.getElementById('b1AddrText'),
+        b1StatusBadge: document.getElementById('b1StatusBadge'),
         b2TitleText: document.getElementById('b2TitleText'),
         b2AddrText: document.getElementById('b2AddrText'),
+        b2StatusBadge: document.getElementById('b2StatusBadge'),
+        branchClosedMenuAlert: document.getElementById('branchClosedMenuAlert'),
+        branchClosedMenuText: document.getElementById('branchClosedMenuText'),
+        activeBranchTopName: document.getElementById('activeBranchTopName'),
         activeBranchDeliveryLabel: document.getElementById('activeBranchDeliveryLabel'),
+        activeBranchMapLink: document.getElementById('activeBranchMapLink'),
         heroBannerImg: document.getElementById('heroBannerImg'),
         restaurantNameEl: document.getElementById('restaurantNameEl'),
         taglineEl: document.getElementById('taglineEl'),
@@ -1994,6 +2466,7 @@
         quickWaBtn: document.getElementById('quickWaBtn'),
         quickCallBtn: document.getElementById('quickCallBtn'),
         quickShareBtn: document.getElementById('quickShareBtn'),
+        reorderLastBtn: document.getElementById('reorderLastBtn'),
         searchInput: document.getElementById('searchInput'),
         openAiTopBtn: document.getElementById('openAiTopBtn'),
         categoriesBar: document.getElementById('categoriesBar'),
@@ -2003,8 +2476,10 @@
         phonesGrid: document.getElementById('phonesGrid'),
         footerB1Name: document.getElementById('footerB1Name'),
         footerB1Addr: document.getElementById('footerB1Addr'),
+        footerB1MapLink: document.getElementById('footerB1MapLink'),
         footerB2Name: document.getElementById('footerB2Name'),
         footerB2Addr: document.getElementById('footerB2Addr'),
+        footerB2MapLink: document.getElementById('footerB2MapLink'),
         aiFabBtn: document.getElementById('aiFabBtn'),
         cartFloatingBar: document.getElementById('cartFloatingBar'),
         cartBarCount: document.getElementById('cartBarCount'),
@@ -2018,6 +2493,7 @@
         aiInput: document.getElementById('aiInput'),
         cartModal: document.getElementById('cartModal'),
         cartBranchSubtitle: document.getElementById('cartBranchSubtitle'),
+        branchClosedCartAlert: document.getElementById('branchClosedCartAlert'),
         closeCartModalBtn: document.getElementById('closeCartModalBtn'),
         cartItemsList: document.getElementById('cartItemsList'),
         orderTypeBtns: document.querySelectorAll('.order-type-btn'),
@@ -2026,10 +2502,20 @@
         custPhone: document.getElementById('custPhone'),
         custAddressWrap: document.getElementById('custAddressWrap'),
         custAddress: document.getElementById('custAddress'),
+        getGpsBtn: document.getElementById('getGpsBtn'),
+        gpsStatusWrap: document.getElementById('gpsStatusWrap'),
+        gpsPreviewLink: document.getElementById('gpsPreviewLink'),
         custNotes: document.getElementById('custNotes'),
+        promoCodeInput: document.getElementById('promoCodeInput'),
+        applyPromoBtn: document.getElementById('applyPromoBtn'),
+        promoFeedback: document.getElementById('promoFeedback'),
         summarySubtotal: document.getElementById('summarySubtotal'),
+        summaryDiscountRow: document.getElementById('summaryDiscountRow'),
+        summaryPromoLabel: document.getElementById('summaryPromoLabel'),
+        summaryDiscount: document.getElementById('summaryDiscount'),
         summaryDelivery: document.getElementById('summaryDelivery'),
         summaryGrandTotal: document.getElementById('summaryGrandTotal'),
+        checkoutSubmitBtn: document.getElementById('checkoutSubmitBtn'),
         thermalPrintBtn: document.getElementById('thermalPrintBtn'),
         thermalPrintFrame: document.getElementById('thermalPrintFrame')
       };
@@ -2071,24 +2557,64 @@
         }, 900);
       }
 
+      function isBranchOpen(branchKey) {
+        var key = branchKey || state.branch;
+        var s = state.settings || FALLBACK_SETTINGS;
+        var raw = key === 'b2' ? s.branch2_open : s.branch1_open;
+        if (raw === false || String(raw).trim().toLowerCase() === 'false' || String(raw).trim() === '0') {
+          return false;
+        }
+        return true;
+      }
+
+      function sanitizeMapUrl(rawUrl, fallbackUrl) {
+        var trimmed = String(rawUrl || '').trim();
+        if (/^https?:\/\//i.test(trimmed)) {
+          return trimmed;
+        }
+        return fallbackUrl;
+      }
+
       function getBranchInfo(branchKey) {
         var key = branchKey || state.branch;
         var s = state.settings || FALLBACK_SETTINGS;
         if (key === 'b2') {
+          var rawB2Fee = (s.branch2_delivery_fee !== undefined && s.branch2_delivery_fee !== '')
+            ? s.branch2_delivery_fee
+            : (s.delivery_fee_b2 !== undefined && s.delivery_fee_b2 !== '' ? s.delivery_fee_b2 : 25);
           return {
             key: 'b2',
             name: s.branch2_name || FALLBACK_SETTINGS.branch2_name,
             address: s.branch2_address || FALLBACK_SETTINGS.branch2_address,
             whatsapp: String(s.branch2_whatsapp || FALLBACK_SETTINGS.branch2_whatsapp).replace(/[^\d]/g, '') || '201094886661',
-            deliveryFee: safeInt(s.delivery_fee_b2 !== undefined ? s.delivery_fee_b2 : 25, 25)
+            mapUrl: sanitizeMapUrl(s.branch2_map_url, FALLBACK_SETTINGS.branch2_map_url),
+            deliveryFee: safeInt(rawB2Fee, 25),
+            isOpen: isBranchOpen('b2')
           };
         }
+        var rawB1Fee = (s.branch1_delivery_fee !== undefined && s.branch1_delivery_fee !== '')
+          ? s.branch1_delivery_fee
+          : (s.delivery_fee_b1 !== undefined && s.delivery_fee_b1 !== '' ? s.delivery_fee_b1 : 25);
         return {
           key: 'b1',
           name: s.branch1_name || FALLBACK_SETTINGS.branch1_name,
           address: s.branch1_address || FALLBACK_SETTINGS.branch1_address,
           whatsapp: String(s.branch1_whatsapp || FALLBACK_SETTINGS.branch1_whatsapp).replace(/[^\d]/g, '') || '201200044129',
-          deliveryFee: safeInt(s.delivery_fee_b1 !== undefined ? s.delivery_fee_b1 : 25, 25)
+          mapUrl: sanitizeMapUrl(s.branch1_map_url, FALLBACK_SETTINGS.branch1_map_url),
+          deliveryFee: safeInt(rawB1Fee, 25),
+          isOpen: isBranchOpen('b1')
+        };
+      }
+
+      function getDeliveryConfig() {
+        var s = state.settings || FALLBACK_SETTINGS;
+        var rawMode = String(s.delivery_fee_mode || 'fixed').trim().toLowerCase();
+        var mode = rawMode === 'by_address' ? 'by_address' : 'fixed';
+        var rawFree = (s.free_delivery_min !== undefined && s.free_delivery_min !== '') ? s.free_delivery_min : 0;
+        var freeMin = safeInt(rawFree, 0);
+        return {
+          mode: mode,
+          freeMin: freeMin
         };
       }
 
@@ -2131,17 +2657,37 @@
             state.branch = savedBranch;
           }
 
+          var rawSettingsCache = localStorage.getItem(STORAGE_KEYS.SETTINGS_CACHE);
+          if (rawSettingsCache) {
+            var parsedSettings = safeJsonParse(rawSettingsCache, null);
+            if (parsedSettings && typeof parsedSettings === 'object') {
+              state.settings = Object.assign({}, FALLBACK_SETTINGS, parsedSettings);
+            }
+          }
+
+          var rawMenuCache = localStorage.getItem(STORAGE_KEYS.MENU_CACHE);
+          if (rawMenuCache) {
+            var parsedMenu = safeJsonParse(rawMenuCache, null);
+            var cleanMenu = sanitizeProductsList(parsedMenu);
+            if (cleanMenu.length > 0) {
+              state.products = cleanMenu;
+              state.hasCache = true;
+            }
+          }
+
           var rawCache = localStorage.getItem(STORAGE_KEYS.CACHE);
-          if (rawCache) {
+          if (rawCache && (!rawMenuCache || !rawSettingsCache)) {
             var parsed = safeJsonParse(rawCache, null);
             if (parsed && typeof parsed === 'object') {
-              if (parsed.settings && typeof parsed.settings === 'object') {
+              if (!rawSettingsCache && parsed.settings && typeof parsed.settings === 'object') {
                 state.settings = Object.assign({}, FALLBACK_SETTINGS, parsed.settings);
               }
-              var cleanCachedProducts = sanitizeProductsList(parsed.products);
-              if (cleanCachedProducts.length > 0) {
-                state.products = cleanCachedProducts;
-                state.hasCache = true;
+              if (!state.hasCache) {
+                var cleanCachedProducts = sanitizeProductsList(parsed.products);
+                if (cleanCachedProducts.length > 0) {
+                  state.products = cleanCachedProducts;
+                  state.hasCache = true;
+                }
               }
             }
           }
@@ -2194,6 +2740,8 @@
 
       function saveCache() {
         try {
+          localStorage.setItem(STORAGE_KEYS.MENU_CACHE, JSON.stringify(state.products));
+          localStorage.setItem(STORAGE_KEYS.SETTINGS_CACHE, JSON.stringify(state.settings));
           localStorage.setItem(STORAGE_KEYS.CACHE, JSON.stringify({
             settings: state.settings,
             products: state.products,
@@ -2286,13 +2834,70 @@
         els.b2AddrText.textContent = b2.address;
         els.footerB1Name.textContent = b1.name;
         els.footerB1Addr.textContent = b1.address;
+        els.footerB1MapLink.href = b1.mapUrl;
         els.footerB2Name.textContent = b2.name;
         els.footerB2Addr.textContent = b2.address;
+        els.footerB2MapLink.href = b2.mapUrl;
 
         var activeBranch = getBranchInfo(state.branch);
         els.btnBranch1.classList.toggle('active', state.branch === 'b1');
         els.btnBranch2.classList.toggle('active', state.branch === 'b2');
-        els.activeBranchDeliveryLabel.textContent = 'التوصيل: ' + activeBranch.deliveryFee + ' ج.م';
+
+        els.b1StatusBadge.className = 'branch-status-pill ' + (b1.isOpen ? 'open' : 'closed');
+        els.b1StatusBadge.textContent = b1.isOpen ? '● مفتوح' : '● مغلق مؤقتاً';
+        els.b2StatusBadge.className = 'branch-status-pill ' + (b2.isOpen ? 'open' : 'closed');
+        els.b2StatusBadge.textContent = b2.isOpen ? '● مفتوح' : '● مغلق مؤقتاً';
+
+        var cartEmpty = !Array.isArray(state.cart) || state.cart.length === 0 || getCartTotals().subtotal === 0;
+        if (cartEmpty) {
+          els.summarySubtotal.textContent = '0 ج.م';
+          els.summaryDelivery.textContent = '0 ج.م';
+          els.summaryGrandTotal.textContent = '0 ج.م';
+          els.thermalPrintBtn.disabled = true;
+          els.thermalPrintBtn.style.opacity = '0.45';
+          els.thermalPrintBtn.style.pointerEvents = 'none';
+        } else {
+          els.thermalPrintBtn.disabled = false;
+          els.thermalPrintBtn.style.opacity = '1';
+          els.thermalPrintBtn.style.pointerEvents = 'auto';
+        }
+
+        if (!activeBranch.isOpen) {
+          var closedMsg = '⚠️ تنبيه: ' + activeBranch.name + ' مغلق مؤقتاً ولا يستقبل طلبات حالياً. يمكنك تصفح المنيو أو التبديل إلى الفرع الآخر.';
+          els.branchClosedMenuText.textContent = closedMsg;
+          els.branchClosedMenuAlert.classList.remove('hidden');
+          els.branchClosedCartAlert.textContent = closedMsg;
+          els.branchClosedCartAlert.classList.remove('hidden');
+          els.checkoutSubmitBtn.disabled = true;
+          els.checkoutSubmitBtn.style.opacity = cartEmpty ? '0.45' : '';
+          els.checkoutSubmitBtn.style.pointerEvents = 'none';
+          els.checkoutSubmitBtn.textContent = 'الفرع مغلق مؤقتاً ولا يستقبل طلبات حالياً';
+        } else {
+          els.branchClosedMenuAlert.classList.add('hidden');
+          els.branchClosedCartAlert.classList.add('hidden');
+          if (cartEmpty) {
+            els.checkoutSubmitBtn.disabled = true;
+            els.checkoutSubmitBtn.style.opacity = '0.45';
+            els.checkoutSubmitBtn.style.pointerEvents = 'none';
+            els.checkoutSubmitBtn.textContent = 'السلة فارغة — أضف أصنافاً للمتابعة';
+          } else {
+            els.checkoutSubmitBtn.disabled = false;
+            els.checkoutSubmitBtn.style.opacity = '1';
+            els.checkoutSubmitBtn.style.pointerEvents = 'auto';
+            els.checkoutSubmitBtn.textContent = 'إرسال الطلب عبر واتساب الفرع';
+          }
+        }
+
+        var deliveryCfg = getDeliveryConfig();
+        els.activeBranchTopName.textContent = activeBranch.name;
+        if (deliveryCfg.mode === 'by_address') {
+          els.activeBranchDeliveryLabel.textContent = 'التوصيل: حسب العنوان';
+        } else if (deliveryCfg.freeMin > 0) {
+          els.activeBranchDeliveryLabel.textContent = 'التوصيل: ' + activeBranch.deliveryFee + ' ج.م (مجاني من ' + deliveryCfg.freeMin + ' ج.م)';
+        } else {
+          els.activeBranchDeliveryLabel.textContent = 'التوصيل: ' + activeBranch.deliveryFee + ' ج.م';
+        }
+        els.activeBranchMapLink.href = activeBranch.mapUrl;
         els.aiBranchStatus.textContent = 'متصل حالياً بـ: ' + activeBranch.name + ' (حساب دقيق بالمليم)';
         els.cartBranchSubtitle.textContent = 'الطلب موجه إلى: ' + activeBranch.name;
 
@@ -2306,11 +2911,25 @@
           var tel = num.replace(/[^\d+]/g, '');
           return '<a class="phone-call-btn" href="tel:' + escapeHtml(tel) + '">📞 ' + escapeHtml(num) + '</a>';
         }).join('');
+        syncTopbarOffset();
+      }
+
+      function syncTopbarOffset() {
+        if (!els.branchTopbar) return;
+        var h = els.branchTopbar.getBoundingClientRect().height;
+        if (h > 40) {
+          document.documentElement.style.setProperty('--topbar-h', Math.ceil(h) + 'px');
+        }
       }
 
       function renderSkeletons() {
-        var skelHtml = '<div class="products-grid">';
-        for (var i = 0; i < 4; i++) {
+        var skelHtml =
+          '<div class="menu-loading-banner" role="status" aria-live="polite">' +
+            '<span class="gold-spinner" aria-hidden="true"></span>' +
+            '<span>جاري تحميل المنيو والأصناف...</span>' +
+          '</div>' +
+          '<div class="products-grid" aria-hidden="true">';
+        for (var i = 0; i < 6; i++) {
           skelHtml +=
             '<div class="skeleton-card">' +
               '<div class="skel-row">' +
@@ -2329,6 +2948,16 @@
       }
 
       function renderCategoriesBar() {
+        if (state.isInitialLoading === true) {
+          var skelWidths = [74, 94, 86, 102, 80];
+          var skelHtml = '';
+          for (var i = 0; i < 5; i++) {
+            skelHtml += '<span class="cat-pill-skel" style="width:' + skelWidths[i] + 'px;" aria-hidden="true"></span>';
+          }
+          els.categoriesBar.innerHTML = skelHtml;
+          return;
+        }
+
         var branchProducts = getBranchProducts();
         var cats = getOrderedCategories(branchProducts);
 
@@ -2345,9 +2974,43 @@
         els.categoriesBar.innerHTML = html;
       }
 
+      var GOLD_PLATE_SVG =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M12 4a1.5 1.5 0 0 1 1.5 1.5c0 .4-.15.75-.4 1.02A7.5 7.5 0 0 1 19.5 14H4.5a7.5 7.5 0 0 1 6.4-7.48A1.5 1.5 0 0 1 12 4Z"/>' +
+          '<path d="M3 17h18"/>' +
+          '<path d="M5 17c.5 1.7 2.2 2.5 7 2.5s6.5-.8 7-2.5"/>' +
+        '</svg>';
+
+      function buildDishVisualHtml(imageUrl, altName, imgClass, iconClass) {
+        var cleanUrl = String(imageUrl || '').trim();
+        var hasCustomImg = cleanUrl && cleanUrl !== 'storefront.jpg' && cleanUrl !== './storefront.jpg';
+        if (!hasCustomImg) {
+          return '<span class="' + iconClass + '" aria-hidden="true">' + GOLD_PLATE_SVG + '</span>';
+        }
+        return (
+          '<img class="' + imgClass + '" src="' + escapeHtml(cleanUrl) + '" alt="' + escapeHtml(altName) + '" loading="lazy" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'inline-flex\';">' +
+          '<span class="' + iconClass + '" style="display:none;" aria-hidden="true">' + GOLD_PLATE_SVG + '</span>'
+        );
+      }
+
       function renderFeaturedStrip() {
-        if (state.isInitialLoading) {
-          els.featuredStripSection.classList.add('hidden');
+        if (state.isInitialLoading === true) {
+          var featSkel = '';
+          for (var s = 0; s < 3; s++) {
+            featSkel +=
+              '<div class="featured-skel-card" aria-hidden="true">' +
+                '<div class="skel-row">' +
+                  '<div class="skel-circle" style="width:52px;height:52px;"></div>' +
+                  '<div class="skel-lines">' +
+                    '<div class="skel-line short"></div>' +
+                    '<div class="skel-line med"></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="skel-btn" style="height:32px;"></div>' +
+              '</div>';
+          }
+          els.featuredStripScroll.innerHTML = featSkel;
+          els.featuredStripSection.classList.remove('hidden');
           return;
         }
         var branchProducts = getBranchProducts();
@@ -2362,12 +3025,11 @@
         featuredItems.forEach(function (p) {
           var priceObj = p.prices[0];
           var safeId = escapeHtml(p.id);
-          var safeImg = escapeHtml(p.image || 'storefront.jpg');
           html +=
             '<div class="featured-h-card">' +
               '<span class="featured-top-badge">الأكثر طلباً</span>' +
               '<div class="featured-h-body">' +
-                '<img class="featured-circle-img" src="' + safeImg + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'storefront.jpg\';">' +
+                buildDishVisualHtml(p.image, p.name, 'featured-circle-img', 'featured-circle-icon') +
                 '<div class="featured-h-meta">' +
                   '<h3 class="featured-h-name">' + escapeHtml(p.name) + '</h3>' +
                   '<div class="featured-h-cat">' + escapeHtml(p.category) + '</div>' +
@@ -2393,7 +3055,6 @@
         }
         var currentPriceObj = prices[selectedIdx];
         var safeId = escapeHtml(p.id);
-        var safeImg = escapeHtml(p.image || 'storefront.jpg');
 
         var sizesHtml = '';
         prices.forEach(function (pr, idx) {
@@ -2407,7 +3068,7 @@
         return (
           '<article class="product-card ' + (p.featured ? 'featured-card' : '') + '" data-id="' + safeId + '">' +
             '<div class="product-top">' +
-              '<img class="product-img" src="' + safeImg + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'storefront.jpg\';">' +
+              buildDishVisualHtml(p.image, p.name, 'product-img', 'product-img-icon') +
               '<div class="product-details">' +
                 '<div class="product-tags">' +
                   (p.featured ? '<span class="tag tag-featured">★ مميز</span>' : '') +
@@ -2529,6 +3190,13 @@
         }
       }
 
+      function getPromoConfig() {
+        var s = state.settings || FALLBACK_SETTINGS;
+        var code = String(s.promo_code || '').toUpperCase().replace(/\s+/g, '');
+        var discountPercent = Math.min(100, Math.max(0, safeInt(s.promo_discount, 0)));
+        return { code: code, discountPercent: discountPercent };
+      }
+
       function getCartTotals() {
         var count = 0;
         var subtotal = 0;
@@ -2539,22 +3207,66 @@
           subtotal += q * p;
         });
         var branch = getBranchInfo(state.branch);
-        var deliveryFee = (state.orderType === 'delivery' && count > 0) ? branch.deliveryFee : 0;
+        var deliveryCfg = getDeliveryConfig();
+        var deliveryFee = 0;
+        var deliveryLabel = '0 ج.م';
+
+        if (subtotal === 0 || count === 0 || state.cart.length === 0) {
+          return {
+            count: 0,
+            subtotal: 0,
+            discountAmount: 0,
+            promoApplied: false,
+            promoCode: '',
+            promoPercent: 0,
+            deliveryFee: 0,
+            deliveryLabel: '0 ج.م',
+            deliveryMode: deliveryCfg.mode,
+            grandTotal: 0
+          };
+        }
+
+        if (state.orderType === 'delivery' && subtotal > 0 && count > 0) {
+          if (deliveryCfg.freeMin > 0 && subtotal >= deliveryCfg.freeMin) {
+            deliveryFee = 0;
+            deliveryLabel = 'توصيل مجاني';
+          } else if (deliveryCfg.mode === 'by_address') {
+            deliveryFee = 0;
+            deliveryLabel = 'يُحدد حسب العنوان عند التأكيد';
+          } else {
+            deliveryFee = branch.deliveryFee;
+            deliveryLabel = deliveryFee + ' ج.م';
+          }
+        }
+
+        var promo = getPromoConfig();
+        var applied = String(state.appliedPromoCode || '').toUpperCase().replace(/\s+/g, '');
+        var promoApplied = Boolean(applied && promo.code && applied === promo.code && promo.discountPercent > 0 && subtotal > 0);
+        var discountAmount = promoApplied ? Math.round(subtotal * (promo.discountPercent / 100)) : 0;
+        var grandTotal = Math.max(0, subtotal - discountAmount) + deliveryFee;
+
         return {
           count: count,
           subtotal: subtotal,
+          discountAmount: discountAmount,
+          promoApplied: promoApplied,
+          promoCode: promoApplied ? promo.code : '',
+          promoPercent: promoApplied ? promo.discountPercent : 0,
           deliveryFee: deliveryFee,
-          grandTotal: subtotal + deliveryFee
+          deliveryLabel: deliveryLabel,
+          deliveryMode: deliveryCfg.mode,
+          grandTotal: grandTotal
         };
       }
 
       function updateCartUI() {
         var totals = getCartTotals();
+        var isCartEmpty = totals.subtotal === 0 || totals.count === 0 || state.cart.length === 0;
         els.topOrdersLabel.textContent = 'طلباتي (' + totals.count + ')';
         els.cartBarCount.textContent = totals.count;
         els.cartBarTotal.textContent = totals.subtotal + ' ج.م';
 
-        if (totals.count > 0) {
+        if (!isCartEmpty) {
           els.cartFloatingBar.classList.remove('hidden');
           els.aiFabBtn.classList.remove('no-cart');
         } else {
@@ -2562,9 +3274,55 @@
           els.aiFabBtn.classList.add('no-cart');
         }
 
-        els.summarySubtotal.textContent = totals.subtotal + ' ج.م';
-        els.summaryDelivery.textContent = totals.deliveryFee + ' ج.م';
-        els.summaryGrandTotal.textContent = totals.grandTotal + ' ج.م';
+        if (isCartEmpty) {
+          els.summarySubtotal.textContent = '0 ج.م';
+          els.summaryDiscountRow.classList.add('hidden');
+          els.summaryDelivery.textContent = '0 ج.م';
+          els.summaryGrandTotal.textContent = '0 ج.م';
+        } else {
+          els.summarySubtotal.textContent = totals.subtotal + ' ج.م';
+          if (totals.promoApplied && totals.discountAmount > 0) {
+            els.summaryPromoLabel.textContent = totals.promoCode + ' - ' + totals.promoPercent + '%';
+            els.summaryDiscount.textContent = '-' + totals.discountAmount + ' ج.م';
+            els.summaryDiscountRow.classList.remove('hidden');
+          } else {
+            els.summaryDiscountRow.classList.add('hidden');
+          }
+          els.summaryDelivery.textContent = totals.deliveryLabel;
+          els.summaryGrandTotal.textContent = totals.grandTotal + ' ج.م';
+        }
+
+        var activeBranch = getBranchInfo(state.branch);
+        if (isCartEmpty) {
+          els.thermalPrintBtn.disabled = true;
+          els.thermalPrintBtn.style.opacity = '0.45';
+          els.thermalPrintBtn.style.pointerEvents = 'none';
+
+          els.checkoutSubmitBtn.disabled = true;
+          els.checkoutSubmitBtn.style.opacity = '0.45';
+          els.checkoutSubmitBtn.style.pointerEvents = 'none';
+          if (activeBranch.isOpen) {
+            els.checkoutSubmitBtn.textContent = 'السلة فارغة — أضف أصنافاً للمتابعة';
+          } else {
+            els.checkoutSubmitBtn.textContent = 'الفرع مغلق مؤقتاً ولا يستقبل طلبات حالياً';
+          }
+        } else {
+          els.thermalPrintBtn.disabled = false;
+          els.thermalPrintBtn.style.opacity = '1';
+          els.thermalPrintBtn.style.pointerEvents = 'auto';
+
+          if (activeBranch.isOpen === true) {
+            els.checkoutSubmitBtn.disabled = false;
+            els.checkoutSubmitBtn.style.opacity = '1';
+            els.checkoutSubmitBtn.style.pointerEvents = 'auto';
+            els.checkoutSubmitBtn.textContent = 'إرسال الطلب عبر واتساب الفرع';
+          } else {
+            els.checkoutSubmitBtn.disabled = true;
+            els.checkoutSubmitBtn.style.opacity = '';
+            els.checkoutSubmitBtn.style.pointerEvents = 'none';
+            els.checkoutSubmitBtn.textContent = 'الفرع مغلق مؤقتاً ولا يستقبل طلبات حالياً';
+          }
+        }
       }
 
       function renderCartModalItems() {
@@ -2677,7 +3435,10 @@
               '<tbody>' + rowsHtml + '</tbody>' +
             '</table>' +
             '<div class="sum-row"><span>المجموع الفرعي:</span><span>' + totals.subtotal + ' ج.م</span></div>' +
-            '<div class="sum-row"><span>رسوم التوصيل:</span><span>' + totals.deliveryFee + ' ج.م</span></div>' +
+            (totals.promoApplied && totals.discountAmount > 0
+              ? '<div class="sum-row"><span>الخصم (كود ' + escapeHtml(totals.promoCode) + ' - ' + totals.promoPercent + '%):</span><span>-' + totals.discountAmount + ' ج.م</span></div>'
+              : '') +
+            '<div class="sum-row"><span>رسوم التوصيل:</span><span>' + escapeHtml(totals.deliveryLabel) + '</span></div>' +
             '<div class="sum-row grand"><span>الإجمالي النهائي:</span><span>' + totals.grandTotal + ' ج.م</span></div>' +
             '<div class="hr"></div>' +
             '<div class="center sub">شكراً لاختياركم مطعم كش ملك — بالهنا والشفا</div>' +
@@ -3190,15 +3951,179 @@
         document.body.removeChild(link);
       }
 
+      function getSavedLastOrder() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEYS.LAST_ORDER);
+          if (!raw) return null;
+          var parsed = safeJsonParse(raw, null);
+          if (parsed && Array.isArray(parsed.cart) && parsed.cart.length > 0) {
+            return parsed;
+          }
+        } catch (err) {}
+        return null;
+      }
+
+      function updateReorderButtonUI() {
+        var lastOrder = getSavedLastOrder();
+        els.reorderLastBtn.classList.toggle('hidden', !lastOrder);
+      }
+
+      function applyOrderTypeUI(orderType) {
+        var cleanType = (orderType === 'takeaway' || orderType === 'dinein') ? orderType : 'delivery';
+        state.orderType = cleanType;
+        els.orderTypeBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-otype') === cleanType);
+        });
+        var isDelivery = cleanType === 'delivery';
+        els.custAddressWrap.classList.toggle('hidden', !isDelivery);
+        els.custAddress.required = isDelivery && !(state.gps && state.gps.url);
+      }
+
+      function restoreLastOrder() {
+        var lastOrder = getSavedLastOrder();
+        if (!lastOrder) {
+          updateReorderButtonUI();
+          showToast('لا يوجد طلب سابق محفوظ حالياً');
+          return;
+        }
+
+        var restoredCart = [];
+        lastOrder.cart.forEach(function (savedItem) {
+          if (!savedItem || !savedItem.id || !savedItem.name) return;
+          var qty = Math.max(1, safeInt(savedItem.qty, 1));
+          var label = String(savedItem.label || 'وجبة');
+          var unitPrice = safeInt(savedItem.unitPrice, 0);
+          var itemName = String(savedItem.name);
+
+          var currentProd = state.products.find(function (p) { return p.id === savedItem.id; });
+          if (currentProd) {
+            itemName = currentProd.name;
+            var matchingPrice = currentProd.prices.find(function (pr) { return pr.label === label; }) || currentProd.prices[0];
+            if (matchingPrice) {
+              unitPrice = safeInt(matchingPrice.price, unitPrice);
+              label = matchingPrice.label;
+            }
+          }
+
+          restoredCart.push({
+            id: String(savedItem.id),
+            name: itemName,
+            label: label,
+            unitPrice: unitPrice,
+            qty: qty
+          });
+        });
+
+        if (restoredCart.length === 0) {
+          showToast('تعذر استرجاع أصناف الطلب السابق');
+          return;
+        }
+
+        state.cart = restoredCart;
+        applyOrderTypeUI(lastOrder.orderType);
+        saveCart();
+        updateCartUI();
+        openCartModal();
+        showToast('تم استرجاع آخر طلب إلى السلة وتحديث الأسعار بنجاح');
+      }
+
+      function handleGetGpsClick() {
+        if (!navigator.geolocation) {
+          showToast('المتصفح لا يدعم تحديد الموقع تلقائياً، يمكنك كتابة العنوان يدوياً');
+          return;
+        }
+
+        els.getGpsBtn.disabled = true;
+        els.getGpsBtn.textContent = 'جاري تحديد موقعك بدقة...';
+
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            var lat = Number(pos.coords.latitude).toFixed(6);
+            var lng = Number(pos.coords.longitude).toFixed(6);
+            var mapUrl = 'https://maps.google.com/?q=' + lat + ',' + lng;
+            state.gps = { lat: lat, lng: lng, url: mapUrl };
+            els.gpsPreviewLink.href = mapUrl;
+            els.gpsStatusWrap.classList.remove('hidden');
+            els.custAddress.required = false;
+            els.getGpsBtn.disabled = false;
+            els.getGpsBtn.textContent = '📍 تحديث موقعي الحالي (GPS)';
+            showToast('✓ تم تحديد موقعك على الخريطة بنجاح');
+          },
+          function (err) {
+            els.getGpsBtn.disabled = false;
+            els.getGpsBtn.textContent = '📍 تحديد موقعي الحالي على الخريطة (GPS)';
+            if (err && err.code === 1) {
+              showToast('تم رفض صلاحية الموقع؛ يمكنك كتابة العنوان يدوياً وإتمام الطلب بشكل طبيعي');
+            } else if (err && err.code === 3) {
+              showToast('انتهت مهلة تحديد الموقع؛ تأكد من تفعيل GPS أو اكتب العنوان يدوياً');
+            } else {
+              showToast('تعذر تحديد الموقع عبر GPS؛ يمكنك كتابة العنوان يدوياً');
+            }
+          },
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+        );
+      }
+
+      function handleApplyPromoClick() {
+        var rawInput = els.promoCodeInput.value.toUpperCase().replace(/\s+/g, '');
+        els.promoCodeInput.value = rawInput;
+        var promo = getPromoConfig();
+
+        if (!rawInput) {
+          state.appliedPromoCode = '';
+          els.promoFeedback.classList.add('hidden');
+          updateCartUI();
+          return;
+        }
+
+        if (!promo.code || promo.discountPercent <= 0) {
+          state.appliedPromoCode = '';
+          els.promoFeedback.textContent = 'لا يوجد كود خصم مفعّل حالياً';
+          els.promoFeedback.className = 'promo-feedback err';
+          els.promoFeedback.classList.remove('hidden');
+          updateCartUI();
+          return;
+        }
+
+        if (rawInput === promo.code) {
+          state.appliedPromoCode = promo.code;
+          els.promoFeedback.textContent = '✓ تم تطبيق كود الخصم (' + promo.code + ') بنسبة ' + promo.discountPercent + '%';
+          els.promoFeedback.className = 'promo-feedback ok';
+          els.promoFeedback.classList.remove('hidden');
+          updateCartUI();
+          showToast('تم تطبيق خصم ' + promo.discountPercent + '% بنجاح!');
+        } else {
+          state.appliedPromoCode = '';
+          els.promoFeedback.textContent = 'كود الخصم غير صحيح، يرجى التأكد والمحاولة مرة أخرى';
+          els.promoFeedback.className = 'promo-feedback err';
+          els.promoFeedback.classList.remove('hidden');
+          updateCartUI();
+          showToast('كود الخصم غير صحيح');
+        }
+      }
+
       function handleCheckoutSubmit(e) {
         e.preventDefault();
+        var branch = getBranchInfo(state.branch);
+        if (!branch.isOpen) {
+          showToast('عذراً، ' + branch.name + ' مغلق مؤقتاً ولا يستقبل طلبات حالياً');
+          return;
+        }
         if (state.cart.length === 0) {
           showToast('سلة الطلبات فارغة');
           return;
         }
 
         var name = els.custName.value.trim();
-        var phone = els.custPhone.value.trim();
+        var rawPhone = els.custPhone.value.trim();
+        var phone = rawPhone
+          .replace(/[\u0660-\u0669]/g, function (d) {
+            return String(d.charCodeAt(0) - 0x0660);
+          })
+          .replace(/[\u06F0-\u06F9]/g, function (d) {
+            return String(d.charCodeAt(0) - 0x06F0);
+          })
+          .replace(/\s+/g, '');
         var address = els.custAddress.value.trim();
         var notes = els.custNotes.value.trim();
 
@@ -3206,14 +4131,27 @@
           showToast('يرجى إدخال الاسم ورقم الموبايل');
           return;
         }
-        if (state.orderType === 'delivery' && !address) {
-          showToast('يرجى كتابة العنوان بالتفصيل للتوصيل');
+        if (!/^(010|011|012|015)[0-9]{8}$/.test(phone)) {
+          showToast('يرجى إدخال رقم موبايل مصري صحيح مكون من 11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015');
+          els.custPhone.focus();
+          return;
+        }
+        els.custPhone.value = phone;
+        if (state.orderType === 'delivery' && !address && !(state.gps && state.gps.url)) {
+          showToast('يرجى كتابة العنوان بالتفصيل أو تحديد موقعك عبر GPS للتوصيل');
           return;
         }
 
         saveCustomer();
+        try {
+          localStorage.setItem(STORAGE_KEYS.LAST_ORDER, JSON.stringify({
+            cart: state.cart,
+            orderType: state.orderType,
+            savedAt: Date.now()
+          }));
+          updateReorderButtonUI();
+        } catch (err) {}
 
-        var branch = getBranchInfo(state.branch);
         var totals = getCartTotals();
         var orderTypeLabel = state.orderType === 'delivery'
           ? 'توصيل للمنزل (Delivery)'
@@ -3227,7 +4165,12 @@
         lines.push('👤 *الاسم:* ' + name);
         lines.push('📞 *الموبايل:* ' + phone);
         if (state.orderType === 'delivery') {
-          lines.push('🏠 *العنوان:* ' + address);
+          if (address) {
+            lines.push('🏠 *العنوان:* ' + address);
+          }
+          if (state.gps && state.gps.url) {
+            lines.push('📍 *الموقع GPS:* ' + state.gps.url);
+          }
         }
         if (notes) {
           lines.push('📝 *ملاحظات:* ' + notes);
@@ -3242,7 +4185,10 @@
 
         lines.push('------------------------');
         lines.push('💵 *المجموع الفرعي:* ' + totals.subtotal + ' ج.م');
-        lines.push('🚚 *رسوم التوصيل:* ' + totals.deliveryFee + ' ج.م');
+        if (totals.promoApplied && totals.discountAmount > 0) {
+          lines.push('🎟️ *الخصم (كود ' + totals.promoCode + ' - ' + totals.promoPercent + '%):* -' + totals.discountAmount + ' ج.م');
+        }
+        lines.push('🚚 *رسوم التوصيل:* ' + totals.deliveryLabel);
         lines.push('💰 *الإجمالي النهائي المطلوب:* ' + totals.grandTotal + ' ج.م');
 
         var waUrl = 'https://wa.me/' + branch.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
@@ -3286,60 +4232,120 @@
         });
       }
 
-      // ==================== STALE-WHILE-REVALIDATE FETCH ====================
-      function syncFromServerInBackground() {
-        var sep = API_URL.indexOf('?') === -1 ? '?' : '&';
-        var fallbackTimer = null;
+      // ==================== STALE-WHILE-REVALIDATE & LIVE AUTO-SYNC ====================
+      var liveSyncInFlight = false;
+      var lastLiveSyncAttemptAt = 0;
 
-        if (state.isInitialLoading) {
-          fallbackTimer = setTimeout(function () {
-            if (state.isInitialLoading) {
-              state.isInitialLoading = false;
-              renderSettingsUI();
-              renderCategoriesBar();
-              renderFeaturedStrip();
-              renderMenu();
-            }
-          }, 1800);
+      function reconcileCartWithLiveMenu() {
+        if (!Array.isArray(state.cart) || state.cart.length === 0) return false;
+        var cartChanged = false;
+        state.cart.forEach(function (item) {
+          var liveProd = state.products.find(function (p) { return p.id === item.id; });
+          if (!liveProd || !Array.isArray(liveProd.prices) || liveProd.prices.length === 0) return;
+          var matchedPrice = liveProd.prices.find(function (pr) { return pr.label === item.label; }) || liveProd.prices[0];
+          if (!matchedPrice) return;
+          var nextPrice = safeInt(matchedPrice.price, item.unitPrice);
+          if (nextPrice !== item.unitPrice || liveProd.name !== item.name || matchedPrice.label !== item.label) {
+            item.unitPrice = nextPrice;
+            item.name = liveProd.name;
+            item.label = matchedPrice.label;
+            cartChanged = true;
+          }
+        });
+        if (cartChanged) {
+          saveCart();
         }
+        return cartChanged;
+      }
 
-        fetch(API_URL + sep + 't=' + Date.now(), { method: 'GET' })
+      function fetchMenuData(options) {
+        var opts = options || {};
+        if (liveSyncInFlight) return Promise.resolve();
+        if (navigator.onLine === false && !opts.force) return Promise.resolve();
+
+        liveSyncInFlight = true;
+        lastLiveSyncAttemptAt = Date.now();
+        var sep = API_URL.indexOf('?') === -1 ? '?' : '&';
+
+        return fetch(API_URL + sep + '_t=' + Date.now(), {
+          method: 'GET',
+          cache: 'no-store'
+        })
           .then(function (res) {
             if (!res.ok) throw new Error('Network error');
             return res.json();
           })
           .then(function (data) {
-            if (fallbackTimer) clearTimeout(fallbackTimer);
+            var wasInitial = state.isInitialLoading;
             state.isInitialLoading = false;
             if (!data || data.status !== 'ok') {
-              renderFeaturedStrip();
-              renderMenu();
+              if (wasInitial) {
+                renderSettingsUI();
+                renderCategoriesBar();
+                renderFeaturedStrip();
+                renderMenu();
+                updateCartUI();
+              }
               return;
             }
-            if (data.settings && typeof data.settings === 'object') {
-              state.settings = Object.assign({}, FALLBACK_SETTINGS, data.settings);
-            }
+
+            var nextSettings = (data.settings && typeof data.settings === 'object')
+              ? Object.assign({}, FALLBACK_SETTINGS, data.settings)
+              : state.settings;
             var liveProducts = sanitizeProductsList(data.products);
-            if (liveProducts.length > 0) {
-              state.products = liveProducts;
+            var nextProducts = liveProducts.length > 0 ? liveProducts : state.products;
+
+            var prevSig = JSON.stringify({ p: state.products, s: state.settings });
+            var nextSig = JSON.stringify({ p: nextProducts, s: nextSettings });
+            var hasChanged = prevSig !== nextSig;
+
+            if (wasInitial || hasChanged || !state.hasCache) {
+              var prevScrollY = window.scrollY || window.pageYOffset || 0;
+              state.settings = nextSettings;
+              state.products = nextProducts;
+              state.hasCache = true;
+              saveCache();
+              var cartPricesUpdated = reconcileCartWithLiveMenu();
+
+              renderSettingsUI();
+              renderCategoriesBar();
+              renderFeaturedStrip();
+              renderMenu();
+              updateCartUI();
+              if (!els.cartModal.classList.contains('hidden')) {
+                renderCartModalItems();
+              }
+
+              if (prevScrollY > 0 && typeof window.requestAnimationFrame === 'function') {
+                window.requestAnimationFrame(function () {
+                  window.scrollTo(0, prevScrollY);
+                });
+              }
+
+              if (!wasInitial && (hasChanged || cartPricesUpdated)) {
+                showToast('⚡ تم تحديث الأسعار والمنيو تلقائياً');
+              }
             }
-            saveCache();
-            renderSettingsUI();
-            renderCategoriesBar();
-            renderFeaturedStrip();
-            renderMenu();
-            updateCartUI();
           })
           .catch(function () {
-            if (fallbackTimer) clearTimeout(fallbackTimer);
             if (state.isInitialLoading) {
               state.isInitialLoading = false;
               renderSettingsUI();
               renderCategoriesBar();
               renderFeaturedStrip();
               renderMenu();
+              updateCartUI();
             }
+          })
+          .finally(function () {
+            liveSyncInFlight = false;
           });
+      }
+
+      function triggerLiveSyncIfIdle() {
+        if (document.visibilityState === 'hidden') return;
+        if (Date.now() - lastLiveSyncAttemptAt < 1500) return;
+        fetchMenuData({ silent: true });
       }
 
       // ==================== EVENT LISTENERS ====================
@@ -3486,18 +4492,24 @@
 
       els.orderTypeBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          els.orderTypeBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          state.orderType = btn.getAttribute('data-otype');
-          var isDelivery = state.orderType === 'delivery';
-          els.custAddressWrap.classList.toggle('hidden', !isDelivery);
-          els.custAddress.required = isDelivery;
+          applyOrderTypeUI(btn.getAttribute('data-otype'));
           updateCartUI();
         });
       });
 
+      els.reorderLastBtn.addEventListener('click', restoreLastOrder);
+      els.getGpsBtn.addEventListener('click', handleGetGpsClick);
+      els.applyPromoBtn.addEventListener('click', handleApplyPromoClick);
+      els.promoCodeInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleApplyPromoClick();
+        }
+      });
+
       els.checkoutForm.addEventListener('submit', handleCheckoutSubmit);
       els.thermalPrintBtn.addEventListener('click', printThermalReceipt);
+      window.addEventListener('resize', syncTopbarOffset);
 
       // ==================== INITIALIZATION ====================
       loadLocalState();
@@ -3509,8 +4521,23 @@
       renderFeaturedStrip();
       renderMenu();
       updateCartUI();
+      updateReorderButtonUI();
       initInstallBanner();
-      syncFromServerInBackground();
+      fetchMenuData();
+
+      setInterval(function () {
+        if (document.visibilityState === 'visible' && navigator.onLine !== false) {
+          fetchMenuData({ silent: true });
+        }
+      }, 15000);
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          triggerLiveSyncIfIdle();
+        }
+      });
+      window.addEventListener('focus', triggerLiveSyncIfIdle);
+      window.addEventListener('online', triggerLiveSyncIfIdle);
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
